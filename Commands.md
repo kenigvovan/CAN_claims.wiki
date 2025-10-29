@@ -83,7 +83,7 @@ balance/deposit/withdraw commands will work only with VIRTUAL_MONEY implementati
 * balance - city account balance
 * deposit
 * withdraw [AMOUNT]
-
+************************************************************************************
 ### /citizen
   * friend add/remove [PLAYER_NAME]
   * info [PLAYER_NAME]
@@ -92,7 +92,7 @@ balance/deposit/withdraw commands will work only with VIRTUAL_MONEY implementati
      * p [PERMGROUP] [PERMTYPE] [on/off]
   * nextdaytimer
   * prices
-
+************************************************************************************
 ### /plot
   * here
   * claim  -  command to buy plot with "for sale" state
@@ -104,7 +104,7 @@ balance/deposit/withdraw commands will work only with VIRTUAL_MONEY implementati
   * set
     * p [PERMGROUP] [PERMTYPE] [on/off]
     * name - change name of the plot, which will be written to player, when he go inside the borders
-	
+************************************************************************************	
 ### /alliance
   * create/new [ALLIANCE_NAME]
   * delete/remove
@@ -131,7 +131,7 @@ balance/deposit/withdraw commands will work only with VIRTUAL_MONEY implementati
 * deposit
 * withdraw [AMOUNT]
 
-
+************************************************************************************
 ### /cadmin
   * nday
   * nhour
