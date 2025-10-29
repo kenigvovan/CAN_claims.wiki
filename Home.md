@@ -22,10 +22,10 @@ plots - different plot types has different daily cost.<br>
 By default new plot can be bought only if is placed on border with already claimed plot, but you can but an outpost which <br>
 has no such limitation.<br>
 
-* [Economy](https://github.com/kenigvovan/ClaimsWiki/wiki/Economy)
-* [Commands](https://github.com/kenigvovan/ClaimsWiki/wiki/Commands)
-* [Config](https://github.com/kenigvovan/ClaimsWiki/wiki/Config)
-* [GUI](https://github.com/kenigvovan/ClaimsWiki/wiki/GUI)
+* [Economy](https://github.com/kenigvovan/CAN_claims/wiki/Economy)
+* [Commands](https://github.com/kenigvovan/CAN_claims/wiki/Commands)
+* [Config](https://github.com/kenigvovan/CAN_claims/wiki/Config)
+* [GUI](https://github.com/kenigvovan/CAN_claims/wiki/GUI)
 
 <br><br><br>
 [Random useful info]<br>
