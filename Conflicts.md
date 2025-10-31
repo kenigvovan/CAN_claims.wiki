@@ -91,7 +91,7 @@ During an active battle, you can **capture plots** of an enemy city using a **fl
 
 ---
 
-📸 **[Screenshot #4 — Placing the flag pole]**
+[TODO] **[Screenshot #4 — Placing the flag pole]**
 Show:
 
 * Player placing the flag pole on the city border;
