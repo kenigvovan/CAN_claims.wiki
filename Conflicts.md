@@ -89,17 +89,10 @@ During an active battle, you can **capture plots** of an enemy city using a **fl
 > The number of active capture flags is limited by `MAX_AMOUNT_OF_CAPTURE_FLAGS_ACTIVE`.
 
 ---
-
-[TODO] **[Screenshot #4 — Placing the flag pole]**
-Show:
-
-* Player placing the flag pole on the city border;
-* Visualization of the border or highlighted plot.
-
-[TODO] **[Screenshot #5 — Flag being raised]**
-Show:
-
-
+<details> 
+<summary>Place the flag pole in the city borders and right click with cloth.</summary>
+<img src="https://github.com/user-attachments/assets/1fd45ec1-8f17-485f-9dc9-ebf392538eee"  width="900" height="470">
+</details> 
 ---
 `NEED_AGREE_FOR_CONFLICT`, `NEED_AGREE_FOR_WAR_RANGES`, `FLAG_REINFORCEMENT_AMOUNT`
 
