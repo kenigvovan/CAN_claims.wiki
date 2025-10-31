@@ -83,8 +83,7 @@ During an active battle, you can **capture plots** of an enemy city using a **fl
    (at least one side of the plot must not be adjacent to another claimed plot of that city).
 2. Place a **flag pole** on the border plot.
 3. Use **cloth** on the flag pole to start the capture process.
-4. Hold **right-click** on the flag pole — the flag will begin to rise.
-   Once it reaches the top, the contested plot is captured by the city of the player who placed the cloth.
+4. Once it reaches the top, the contested plot is captured by the city of the player who placed the cloth.
 
 > After the cloth is placed, the flag is reinforced against destruction by `FLAG_REINFORCEMENT_AMOUNT`.
 > The number of active capture flags is limited by `MAX_AMOUNT_OF_CAPTURE_FLAGS_ACTIVE`.
