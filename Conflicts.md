@@ -93,6 +93,10 @@ During an active battle, you can **capture plots** of an enemy city using a **fl
 <summary>Place the flag pole in the city borders and right click with cloth.</summary>
 <img src="https://github.com/user-attachments/assets/1fd45ec1-8f17-485f-9dc9-ebf392538eee"  width="900" height="470">
 </details> 
----
-`NEED_AGREE_FOR_CONFLICT`, `NEED_AGREE_FOR_WAR_RANGES`, `FLAG_REINFORCEMENT_AMOUNT`
+> MAX_AMOUNT_OF_CAPTURE_FLAGS_ACTIVE - max amount of concurrent active flag poles
+> FLAG_REINFORCEMENT_AMOUNT - how many times defenders need to break flag to stop capturing
+> MINIMUM_DAYS_BETWEEN_BATTLES - minimum real days between battles
+> FLAG_CAPTURE_DURATION_SECONDS
+> WARRANGE_PER_ALLIANCE - how many ranges alliance can have in schedule
+> MIN_WARRANGE_DURATION_MINUTES
 
