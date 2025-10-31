@@ -6,4 +6,5 @@ Implemented plot types:
 
 `Embassy`: other plot types can be bought only by citizens of the city. Embassy plots can be bought by anybody(even by player without any city).
 
-`Tavern`: let you create innerclaims in it's borders. Innerclaims have their own list of members and flags for use/build/attackanimals.
+~~`Tavern`: let you create innerclaims in it's borders. Innerclaims have their own list of members and flags for use/build/attackanimals.~~<br>
+[Not available now]
