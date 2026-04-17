@@ -1,22 +1,108 @@
-The mod uses a CAN Economy for players'/cities' money accounts.
-There are 2 options: <br>
-* virtual accounts from which you can withdraw money or deposit on it
-* chests-banks in which coins will be stored
+# Economy
 
-With virtual ones accounts are created automatically for every city/player. With commands deposit/withdraw/pay <br>
-you can transfer money.<br>
+CAN Claims includes an economic system with city treasuries, daily maintenance, fees, and integration with economy mod.
 
-With chest-banks accounts:
-To create a bank for a player, you need to place a chest and place a sign on any of its sides (w/n/e/s). After that<br>
-you need to write [player]YourNickname and save.<br>
-[If it doesn't fit on the line, then just continue writing on the next line.]<br>
-If the bank was successfully created, there will be a message in the chat.<br>
+## Currency
 
-For a city, this is done in a similar way, but you need to write [city]CityName,<br>
-and it can only be created within the border of a chunk attached to the city.<br>
+The mod integrates with external economy mod via the `SELECTED_ECONOMY_HANDLER` configuration option. Currency values are mapped through `COINS_VALUES_TO_CODE` and `ID_TO_COINS_VALUES` settings.
 
-[CONFIG]<br>
-For normal work of commands or chest-bank you need to change CAN Economy config, 
-SELECTED_ECONOMY_HANDLER = "", otherwise it will create default handler. <br>
-In CAN Claims config you also select which type it will be for SELECTED_ECONOMY_HANDLER "VIRTUAL_MONEY"/"REAL_MONEY",
-[Without one of the listed selected mod won't work properly.]
+## City Treasury
+
+Each city has its own bank account (prefixed with `#city_`). The treasury is used for:
+- Paying daily maintenance
+- Purchasing plots, outposts, and extra plots
+- Summon costs
+- City renaming
+
+### City Banks
+1. City banks are created by placing a chest with a sign:
+- Only the mayor can create city banks
+- The sign text must match the city name
+- Banks can be relocated (the old one is destroyed)<br>
+
+2. Or are created automatically on city creation with `VIRTUAL_MONEY`
+
+## Alliance Treasury
+
+Alliances also have their own accounts (prefixed with `#alliance_`), used for alliance maintenance and fees.
+
+## Cost Reference
+
+### One-Time Costs
+
+| Action | Cost |
+|--------|------|
+| Create a city | 150 |
+| Rename a city | 20 |
+| Create an alliance | 300 |
+| Rename an alliance | 50 |
+| Buy extra plot | 30 |
+| Buy outpost | 150 |
+| Use summon | 5 |
+
+### Daily Plot Maintenance
+
+| Plot Type | Daily Cost |
+|-----------|-----------|
+| Default | 1 |
+| Main City | 3 |
+| Tournament | 3 |
+| Prison | 3 |
+| Camp | 4 |
+| Temple | 5 |
+| Farm | 6 |
+| Summon | 7 |
+| Embassy | 8 |
+| Tavern | 9 |
+
+### Daily City Costs
+
+| Cost | Default |
+|------|---------|
+| Base care | 2 |
+| No-PvP plot surcharge | 3 per plot |
+| Max city fee | 50 |
+
+### Daily Alliance Costs
+
+| Cost | Default |
+|------|---------|
+| Base care | 50 |
+| Level-based payment | Varies |
+| Max alliance fee | 50 |
+
+## Fees
+
+### City Fees
+Mayors can set a daily fee for citizens:
+```
+/city set fee <amount>
+```
+Max fee: **50** coins. Citizens who cannot pay may be removed from the city (configurable).
+
+### Plot Fees
+Plot owners can set individual fees:
+```
+/plot set fee <amount>
+```
+
+### Alliance Fees
+Alliance leaders can charge member cities:
+```
+/alliance set fee <amount>
+```
+
+## Debt System
+
+- Cities accumulate debt when they can't pay maintenance
+- Max city debt: **1000** coins (`CITY_MAX_DEBT`)
+- When max debt is reached:
+  - Citizens may be removed if `DELETE_CITIZEN_FROM_CITY_IF_DOESN_PAY_FEE` is true
+  - City may be deleted if `DELETE_CITY_IF_DOESN_PAY_FEE` is true (disabled by default)
+
+## Permissions
+
+Economy-related city permissions:
+- `CITY_SEE_BALANCE` - View city treasury balance
+- `CITY_WITHDRAW_MONEY` - Withdraw from city treasury
+- `ALLIANCE_WITHDRAW_MONEY` - Withdraw from alliance treasury (leader only)
