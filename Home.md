@@ -33,6 +33,7 @@
 | [Prison System](Prison-System) | Imprisoning players and ransom mechanics |
 | [Economy](Economy) | Costs, fees, banks, and financial management |
 | [Permissions & Ranks](Permissions-and-Ranks) | Role system, custom ranks, and access control |
+| [GUI](GUI) | Hotkeys, Pretty GUI tabs, Plot Info HUD, and world map |
 | [Commands](Commands) | Full list of all player and admin commands |
 | [Configuration](Configuration) | Server configuration options and defaults |
 | [Admin Guide](Admin-Guide) | Server administration commands and tools |
