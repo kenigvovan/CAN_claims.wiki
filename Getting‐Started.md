@@ -87,8 +87,13 @@ The mod has its own day cycle for processing fees and maintenance:
 /citizen nextdaytimer
 ```
 
+## Using the GUI
+
+Most actions also have a point-and-click interface. Press **U** to open the main window - it has tabs for your city, plot, prices, prison, summons, and plot groups. Press **K** to see info about the plot you are standing on. See [GUI](GUI) for details.
+
 ## Next Steps
 
+- [GUI](GUI) - Hotkeys, tabs, HUD, and world map
 - [Cities](Cities) - Learn about city levels, settings, and advanced management
 - [Plots](Plots) - Understand different plot types and permissions
 - [Commands](Commands) - Full command reference
