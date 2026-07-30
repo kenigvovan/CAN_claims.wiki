@@ -74,6 +74,27 @@ Server administrators can use the `/cadmin` command to manage cities, plots, and
 |---------|-----------|-------------|
 | `/cadmin startwar` | `<party1> <party2>` | Force start a war between two parties |
 | `/cadmin setbattledate` | `<party1> <party2> [minutesDelay] [durationMinutes]` | Schedule a battle |
+| `/cadmin setcfg` | `<key> <value>` | Change a war setting live, without a restart |
+
+### Live war settings (`/cadmin setcfg`)
+
+`setcfg` edits the war-related config at runtime: the value is range-checked, saved to `claims.json` and pushed to every online client, so no restart or reconnect is needed. The same values are editable in the admin war page of the main window (**Ctrl+Shift+U**).
+
+Keys cover the whole war system - a few common ones:
+
+| Key | Example | Effect |
+|-----|---------|--------|
+| `score_enabled` | `off` | Turn war score off; only conquest or peace can end a war |
+| `score_to_win` | `150` | Points needed for victory |
+| `pillage_percent` | `10` | Share of the treasury taken on plot capture |
+| `camp_enabled` | `off` | Disable forward war camps |
+| `war_declaration_cost` | `250` | Price of declaring war |
+| `war_require_casus_belli` | `on` | Require a grievance before declaring |
+| `war_nap_enabled` | `off` | Disable non-aggression pacts |
+| `boat_share_with_city` | `off` | Disable shared city boats |
+| `boat_share_with_alliance` | `on` | Allow sharing a boat with the alliance too |
+
+Both arguments are required; an unknown key is refused with `unknown war config key '<key>'`, and a value outside its allowed range is refused with the range. The admin war page lists every editable key with its current value. Full descriptions are in [War & Conflicts](War-and-Conflicts) and [Shared Boats](Shared-Boats).
 
 ## Backup System
 
