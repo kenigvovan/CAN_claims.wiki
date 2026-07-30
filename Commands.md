@@ -71,6 +71,9 @@ Complete list of all commands in CAN Claims. Commands use `/` prefix.
 | `/c set title` | `<player> <title>` | Set citizen title |
 | `/c set invmsg` | `[message]` | Set invitation message |
 | `/c set permissions` | `<group> <perm> <on/off>` | Set default permissions (alias: `p`) |
+| `/c set emblem` | `[layers]` | Set the coat of arms, e.g. `color_red;cross_white`; empty clears it |
+| `/c set boatshare` | `personal\|city\|alliance` | Who may use the boat you are looking at |
+| `/c set respawn` | `nearest\|home\|camp` | Where you reappear after death |
 | `/c set info` | - | View city settings |
 
 ### Ranks (`/c rank`)
@@ -141,6 +144,38 @@ Complete list of all commands in CAN Claims. Commands use `/` prefix.
 | `/c war offerstop` | `<target>` | Offer peace |
 | `/c war acceptstop` | `<target>` | Accept peace |
 | `/c war denystop` | `<target>` | Deny peace offer |
+| `/c war offerpeace` | `<target> none\|reparations <amount>\|vassalage\|cession` | Offer peace with terms (cession: stand on the plot) |
+| `/c war cb` | - | List whom you hold a casus belli against |
+| `/c war vassals` | - | Show your overlord and your vassals |
+| `/c war rebel` | - | Break free from your overlord |
+
+#### Camps and bounties
+
+| Command | Arguments | Description |
+|---------|-----------|-------------|
+| `/c war claimcamp` | - | Claim a war camp on the free plot you stand on |
+| `/c war unclaimcamp` | - | Remove the camp you stand on |
+| `/c war camptp` | - | Teleport to your city's war camp (channelled) |
+| `/c war bounty place` | `<player> <amount>` | Put a bounty on a player's head |
+
+#### Non-aggression pacts (`/c war nap`)
+
+| Command | Arguments | Description |
+|---------|-----------|-------------|
+| `/c war nap offer` | `<target> [days]` | Offer a pact (default 14 days) |
+| `/c war nap accept` | `<target>` | Accept a pact offer |
+| `/c war nap deny` | `<target>` | Deny a pact offer |
+| `/c war nap list` | - | List your active pacts |
+| `/c war nap break` | `<target>` | Break a pact early (penalty + casus belli for them) |
+
+#### Ultimatums (`/c war ultimatum`)
+
+| Command | Arguments | Description |
+|---------|-----------|-------------|
+| `/c war ultimatum offer` | `<target> money <amount>` / `<target> plot` | Demand money, or the plot you stand on |
+| `/c war ultimatum accept` | `<target>` | Comply |
+| `/c war ultimatum deny` | `<target>` | Refuse (grants them a justified war) |
+| `/c war ultimatum list` | - | Justifications you hold from refused ultimatums |
 
 ## Plot Commands (`/plot`)
 
@@ -185,6 +220,7 @@ Complete list of all commands in CAN Claims. Commands use `/` prefix.
 | `/a set fee` | `<amount>` | Set alliance fee |
 | `/a set capital` | `<city>` | Change capital city |
 | `/a set prefix` | `<prefix>` | Set chat prefix (max 3 chars) |
+| `/a set emblem` | `[layers]` | Set the alliance coat of arms; empty clears it |
 
 ### Conflicts (`/a conflict`)
 
@@ -207,3 +243,18 @@ Complete list of all commands in CAN Claims. Commands use `/` prefix.
 | `/a union decline` | `<alliance>` | Decline union (alias: `dn`) |
 | `/a union revoke` | `<alliance>` | Revoke union (alias: `r`) |
 
+## Map Command
+
+| Command | Description |
+|---------|-------------|
+| `/cmap` | Open city map display |
+
+## HUD Toggles (client)
+
+| Command | Description |
+|---------|-------------|
+| `/claimshud` | Toggle the balance panel |
+| `/warhud` | Toggle the live war score panel |
+| `/bounties` | Toggle the bounty board |
+
+The choice is remembered between sessions. See [GUI](GUI) for the hotkeys.
