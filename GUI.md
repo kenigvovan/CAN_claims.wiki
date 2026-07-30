@@ -1,70 +1,63 @@
 # GUI Overview
 
-CAN Claims provides three client-side interfaces: a main tabbed **Pretty GUI** (the primary window used by players), a **Plot Info HUD** that shows the plot you are standing on, and a **legacy** dialog window. The mod also renders claim data onto the in-game world map.
+CAN Claims has one main window with tabbed pages, several small HUD panels, a plot info panel, and its own layer on the world map. An older ImGui interface still ships alongside it, but the main window is where features land first.
 
 ## Hotkeys
 
 | Hotkey | Interface |
 |--------|-----------|
-| **U** | Pretty GUI (main tabbed window) |
-| **Ctrl+Shift+U** | Legacy CAN Claims dialog |
-| **K** | Plot Info HUD |
+| **Ctrl+Shift+U** | Main window (cities, plots, alliances, wars, heraldry) |
+| **K** | Plot Info HUD - the plot you are standing on |
+| **Ctrl+B** | Boat sharing, while looking at a boat you own |
+| **U** | Legacy ImGui interface |
 
-All three hotkeys are registered under `HotkeyType.GUIOrOtherControls` and can be rebound in the standard Vintage Story controls menu.
+All hotkeys are registered under `HotkeyType.GUIOrOtherControls` and can be rebound in the standard Vintage Story controls menu.
 
-## Pretty GUI (Main Window)
+## Main Window (`Ctrl+Shift+U`)
 
-Opened with **U**. This is the primary interface for managing cities, plots, alliances, prisons, and conflicts. It is an ImGui overlay provided through the VSImGui framework.
-
-Closing:
-- Press **U** again
-- Press **Escape** while the window is focused
-
-### Main Tab Bar
-
-The top row displays seven icon buttons (hover any icon for a tooltip):
+The top row holds icon buttons; hover any icon for a tooltip.
 
 | Icon | Tab | Purpose |
 |------|-----|---------|
-| Citadel | **CITY** | City management - name, mayor, creation date, plots used/available, claim buttons |
-| Magnifying glass | **PLAYER** | Your personal info - friends list, next payment, access to the city and alliance browsers |
-| Price tag | **PRICES** | All current costs and prices, rendered as items on a simulated inventory grid |
-| Flat platform | **PLOT** | Plot at your current position - owner, name, sale price, permissions, claim/unclaim |
-| Prisoner | **PRISON** | Prison management - criminal list, prison cells list, add/remove cells and criminals |
-| Magic portal | **SUMMON** | Summon points - list, use, add, remove |
-| Huts village | **PLOTSGROUP** | Your plot groups - create, manage, invitations |
+| Citadel | **City** | Name, mayor, founding date, plots used and available, treasury, coat of arms, actions |
+| Magnifying glass | **Player** | Your personal info - friends, titles, next payment, browsers for all cities and alliances |
+| Price tag | **Prices** | Every current cost: plot types, ransoms, city and alliance fees |
+| Flat platform | **Plot** | The plot at your position - owner, name, price, type, permissions, claim/unclaim |
+| Prisoner | **Prison** | Criminal list, prison cells, add/remove |
+| Magic portal | **Summon** | Summon points - list, use, add, remove |
+| Huts village | **Plot Groups** | Your plot groups - create, manage, invitations |
+| ID card | **Admin** | Server admin pages: world flags, cities, war settings, players (admins only) |
 
-### Secondary Tabs (Pages Reached from Main Tabs)
+### Pages reached from the tabs
 
-Certain actions open additional tabs in the same window:
+| Page | Reached from | Shows |
+|------|--------------|-------|
+| Ranks / Rank info | City | City ranks, their permissions and members |
+| City log | City | Event log of the city |
+| City map | City | Map of the city's own plots |
+| Plot colour | City | Colour picker for this city's plots on the world map |
+| **Coat of arms** | City / Alliance | The heraldry editor - see [Heraldry](Heraldry) |
+| Cities list | Player | Every city in the world, sortable, with arms and a join button |
+| Alliance list | Player / Alliance | Every alliance in the world, sortable, with arms |
+| Alliance info | City | Your alliance - leader, member cities, treasury, prefix, arms |
+| Conflicts / Conflict info | Alliance or City | Running wars, their score, battle windows and parties |
+| Conflict letters | Conflicts | War declarations, peace offers, ultimatums and their replies |
+| Union letters | Alliance | Union offers and dissolutions between alliances |
+| Plot group info / invites | Plot Groups | A single group's members and permissions; pending invitations |
 
-| Tab | Reached from | Shows |
-|-----|--------------|-------|
-| Ranks | CITY → Ranks | List of all city ranks |
-| Rank Info | Ranks → [rank] | Permissions and members for a single rank |
-| Cities list | PLAYER → Cities | Server-wide list of cities |
-| Alliance list | PLAYER → Alliances | Server-wide list of alliances |
-| Alliance info | any city | Your alliance - members, leader, capital, fees |
-| Plots group info | PLOTSGROUP → [group] | Details of a single plot group |
-| Plots group invites | PLOTSGROUP → Invites | Pending invitations to plot groups |
-| Conflicts | Alliance | Active wars and conflicts |
-| Conflict info | Conflicts → [conflict] | Battle ranges, parties, flags, state |
-| Conflict letters | Conflicts | Declarations, peace offers, replies |
-| Union letters | Alliance | Diplomatic letters between alliances |
-| City plots color | CITY settings | Color picker for your city's plots on the map |
+Anything the window does is also available as a chat command - see [Commands](Commands).
 
-### Popup / Input Dialogs (Secondary Window)
+## HUD Panels
 
-Many actions (renaming, confirming, entering values, picking targets) open a smaller floating window on top of the main one. These windows are **modal-like** - they stay until you confirm or cancel. Common categories:
+Small always-on panels, each toggled by its own command:
 
-- **Text input** - name a city, plot, alliance, rank, group, summon point, or criminal
-- **Integer / double input** - set plot sale price, fee, or tax rate
-- **Yes / No confirmation** - unclaim, kick, delete, leave, accept peace offer
-- **Selection pickers** - pick a friend to remove, a criminal to release, a plot to add to a group, a player for a rank
-- **Permission editors** - toggle `use` / `build` / `attack` flags for Citizen / Stranger / Ally / Comrade on a plot, city, or plot group
-- **Conflict declaration** - pick target, range, and terms when declaring war
+| Command | Panel |
+|---------|-------|
+| `/claimshud` | Your balance and your city's balance |
+| `/warhud` | Live war score while a battle window is open |
+| `/bounties` | The public bounty board |
 
-These popups are rendered by the same system, so their look and feel match the main window.
+Each panel hides itself when it has nothing to show, and the toggle is remembered between sessions.
 
 ## Plot Info HUD
 
@@ -78,7 +71,7 @@ Opened with **K**, and also shown automatically when you cross into a new plot (
 | 4 | Alliance affiliation, if the city is in one |
 | 5 | Flags - PvP, use, build, attack |
 
-The HUD automatically closes after **15 seconds** of inactivity. You can configure when it appears with:
+The HUD closes after **15 seconds** of inactivity. Configure when it appears with:
 
 ```
 /plot plotmsgs <0-3>
@@ -93,9 +86,11 @@ The HUD automatically closes after **15 seconds** of inactivity. You can configu
 
 ## World Map Integration
 
-CAN Claims registers its own map layer called **Plots** (index 2) with the world map. When the layer is enabled, the map colors each chunk according to claim ownership.
+CAN Claims registers its own map layer called **Plots**. When it is enabled, every claimed plot is drawn in its city's colour.
 
-Default colors (from `claims.json`, all RGBA):
+Point at a plot to get its city name, its sale price if it is for sale, and the city's **coat of arms** drawn right in the tooltip.
+
+Default colours (from `claims.json`, all RGBA):
 
 | Setting | Default | Meaning |
 |---------|---------|---------|
@@ -103,42 +98,38 @@ Default colors (from `claims.json`, all RGBA):
 | `PLOT_BORDERS_COLOR_OUR_CITY_PLOT` | `[143, 5, 146, 0]` | Your city's plots |
 | `PLOT_BORDERS_COLOR_OTHER_PLOT` | `[16, 49, 158, 0]` | Plots of other cities |
 
-Each city can override its color using `/city set color <color>` or `/city set colorint <int>`, which also affects the color picker in the CITY plots color tab.
+Each city can override its colour with `/city set color <color>` or `/city set colorint <int>`, which is also what the plot colour page does.
 
-The server can choose how plot boundaries are drawn using:
+The server can choose how plot boundaries are drawn:
 
 ```
 CITY_AREA_VISIBILITY_STATE = ALL | WITHOUT_BORDER | WITHOUT_INNER
 ```
 
-Clicking on a colored chunk while the Plots layer is active opens a small tooltip with the plot's city, name, group, sale price, and permission flags.
-
 ### In-World Plot Borders
 
-In addition to the map layer, you can visualize plot borders directly in the world:
+Plot borders can also be drawn in the world around you:
 
 ```
 /plot borders on
 /plot borders off
 ```
 
-This draws the 16×16 chunk outlines around plots in your view.
+## Legacy ImGui Interface (`U`)
 
-## Legacy Dialog (`Ctrl+Shift+U`)
+The older interface built on the VSImGui framework is still included and covers most of the same ground: city, player, prices, plot, prison, summon and plot groups, with their own popup dialogs.
 
-The mod also ships a second, older dialog based on the standard Vintage Story `GuiDialog` / `GuiComposer` system. It has its own set of pages (city, plots, alliance, conflicts, prison, ranks, plot groups, prices, summon, player info) but is being gradually replaced by the Pretty GUI.
-
-You can still open it with **Ctrl+Shift+U** if you prefer the classic look, or if a specific flow is not yet fully ported. Functionally, both dialogs call the same server commands.
+It is no longer where new features are added - heraldry, the war HUD, the bounty board and the admin pages exist only in the main window - and both interfaces call the same server commands.
 
 ## Display Settings Reference
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `PLOT_BORDERS_COLOR_WILD_PLOT` | `[64, 255, 255, 0]` | Map color for unclaimed plots |
-| `PLOT_BORDERS_COLOR_OUR_CITY_PLOT` | `[143, 5, 146, 0]` | Map color for your city plots |
-| `PLOT_BORDERS_COLOR_OTHER_PLOT` | `[16, 49, 158, 0]` | Map color for other cities' plots |
+| `PLOT_BORDERS_COLOR_WILD_PLOT` | `[64, 255, 255, 0]` | Map colour for unclaimed plots |
+| `PLOT_BORDERS_COLOR_OUR_CITY_PLOT` | `[143, 5, 146, 0]` | Map colour for your city plots |
+| `PLOT_BORDERS_COLOR_OTHER_PLOT` | `[16, 49, 158, 0]` | Map colour for other cities' plots |
 | `CITY_AREA_VISIBILITY_STATE` | `ALL` | Border rendering mode (ALL / WITHOUT_BORDER / WITHOUT_INNER) |
-| `GUI_SHOW_DEBT` | `true` | Show city debt in the CITY tab |
+| `GUI_SHOW_DEBT` | `true` | Show city debt in the city tab |
 | `USE_MOD_CHAT_WINDOW` | `true` | Use the dedicated chat window named `CHAT_WINDOW_NAME` |
 | `CHAT_WINDOW_NAME` | `"claims"` | Name of the chat window created by the mod |
 
