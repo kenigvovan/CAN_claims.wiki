@@ -5,15 +5,19 @@
 ## Key Features
 
 - **Cities** - Create and manage cities with citizens, ranks, permissions, and territory
-- **Land Claims** - Claim plots (16x16 chunks) to protect builds from griefing
-- **Alliances** - Form alliances between cities for shared benefits and diplomacy
-- **War & Conflicts** - Declare wars, schedule battles, capture enemy territory with battle flags
+- **Land Claims** - Claim plots (16x16 or 32x32) to protect builds from griefing
+- **Alliances & Diplomacy** - Alliances, union pacts, non-aggression pacts, ultimatums, casus belli
+- **War & Conflicts** - Declare wars, schedule battles, capture territory with flags, win on points
+- **Spoils of War** - War camps, treasury pillage, plunder on kill, and bounties on players
+- **Peace Terms** - End a war with reparations, the cession of a plot, or vassalage and tribute
+- **Heraldry** - Design a coat of arms for your city or alliance and fly it on your war flags
 - **Economy** - City treasuries, daily maintenance costs, plot fees, and trade integration
 - **Prison System** - Imprison enemy players with ransom mechanics
 - **Permissions** - Fine-grained access control for plots, cities, and groups
 - **Chat Channels** - City, local, and global chat with colored prefixes
 - **Summon/Teleportation** - Set up teleport points within your city
 - **Plot Groups** - Organize plots into groups with shared permissions
+- **Shared Boats** - Let the whole city use a tagged boat instead of a single owner
 
 ## Getting Started
 
@@ -29,7 +33,9 @@
 | [Cities](Cities) | City creation, leveling, management, and settings |
 | [Plots](Plots) | Plot types, claiming, permissions, and ownership |
 | [Alliances](Alliances) | Forming alliances, diplomacy, and unions |
-| [War & Conflicts](War-and-Conflicts) | Warfare mechanics, battle flags, and scheduling |
+| [War & Conflicts](War-and-Conflicts) | Warfare, battle flags, war score, camps, peace terms and diplomacy |
+| [Heraldry](Heraldry) | Designing a coat of arms and where it is shown |
+| [Shared Boats](Shared-Boats) | Sharing a tagged boat with your city or alliance |
 | [Prison System](Prison-System) | Imprisoning players and ransom mechanics |
 | [Economy](Economy) | Costs, fees, banks, and financial management |
 | [Permissions & Ranks](Permissions-and-Ranks) | Role system, custom ranks, and access control |
