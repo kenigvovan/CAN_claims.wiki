@@ -157,6 +157,8 @@ Complete list of all commands in CAN Claims. Commands use `/` prefix.
 | `/c war unclaimcamp` | - | Remove the camp you stand on |
 | `/c war camptp` | - | Teleport to your city's war camp (channelled) |
 | `/c war bounty place` | `<player> <amount>` | Put a bounty on a player's head |
+| `/c war bounty cancel` | `<player>` | Withdraw your own bounty and get it refunded |
+| `/c war bounty list` | `<player>` | Show the bounty standing on a player |
 
 #### Non-aggression pacts (`/c war nap`)
 
