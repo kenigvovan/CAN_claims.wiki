@@ -5,6 +5,7 @@
 ## Key Features
 
 - **Cities** - Create and manage cities with citizens, ranks, permissions, and territory
+- **Villages** - A cheap starter settlement that lives on supplies instead of money, and is exposed one hour a day
 - **Land Claims** - Claim plots (16x16 or 32x32) to protect builds from griefing
 - **Alliances & Diplomacy** - Alliances, union pacts, non-aggression pacts, ultimatums, casus belli
 - **War & Conflicts** - Declare wars, schedule battles, capture territory with flags, win on points
@@ -31,6 +32,7 @@
 |------|-------------|
 | [Getting Started](Getting-Started) | How to create your first city and claim land |
 | [Cities](Cities) | City creation, leveling, management, and settings |
+| [Villages](Villages) | The starter settlement: supplies, the daily raid window, growing into a city |
 | [Plots](Plots) | Plot types, claiming, permissions, and ownership |
 | [Alliances](Alliances) | Forming alliances, diplomacy, and unions |
 | [War & Conflicts](War-and-Conflicts) | Warfare, battle flags, war score, camps, peace terms and diplomacy |
