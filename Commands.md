@@ -32,6 +32,20 @@ Complete list of all commands in CAN Claims. Commands use `/` prefix.
 | `/plotsgroupaccept` | `<city> <group>` | Accept plots group invitation |
 | `/plotsgroupleave` | `<city> <group>` | Leave a plots group |
 
+## Village Commands (`/village` or `/v`)
+
+See [Villages](Villages) for what a village is and how it differs from a city.
+
+| Command | Arguments | Description |
+|---------|-----------|-------------|
+| `/v create` | `<name>` | Found a village (alias: `new`) |
+| `/v info` | - | Your village, including its daily raid window |
+| `/v upgrade` | - | Turn the village into a full city |
+| `/v abandon` | - | Dissolve the village |
+
+Everything else — claiming plots, inviting people, settings — uses the ordinary `/city` commands,
+minus the features a village does not have.
+
 ## City Commands (`/city` or `/c`)
 
 ### General
