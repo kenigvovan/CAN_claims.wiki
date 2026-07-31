@@ -43,6 +43,11 @@ Server administrators can use the `/cadmin` command to manage cities, plots, and
 | `/cadmin city set fee` | `<amount>` | Set city fee |
 | `/cadmin city set technical` | `on/off` | Toggle technical city status |
 | `/cadmin city set bonusclaims` | `<amount>` | Set bonus claim plots |
+| `/cadmin city set tier` | `<cityName> city\|village` | Move a settlement between city and [village](Villages) |
+
+Turning a city into a village gives it a village pole and a granary automatically — without them it
+would neither need supplies nor have a raid window. Turning a village into a city takes both down
+and drops what was stored.
 
 ## Plot Administration (`/cadmin plot`)
 
@@ -93,6 +98,10 @@ Keys cover the whole war system - a few common ones:
 | `war_nap_enabled` | `off` | Disable non-aggression pacts |
 | `boat_share_with_city` | `off` | Disable shared city boats |
 | `boat_share_with_alliance` | `on` | Allow sharing a boat with the alliance too |
+| `village_enabled` | `on` | Allow villages at all (off by default) |
+| `village_raidable` | `off` | Remove the daily hour in which a village is exposed |
+| `village_decay_hours` | `48` | How long a village survives with an empty granary |
+| `village_anchor_breaks` | `30` | Hits the village pole absorbs during a raid |
 
 Both arguments are required; an unknown key is refused with `unknown war config key '<key>'`, and a value outside its allowed range is refused with the range. The admin war page lists every editable key with its current value. Full descriptions are in [War & Conflicts](War-and-Conflicts) and [Shared Boats](Shared-Boats).
 
