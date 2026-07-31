@@ -14,6 +14,18 @@ This guide walks you through your first steps with CAN Claims.
 
 > **Note:** Your city must be at least 3 plots away from any other city (configurable by server admin).
 
+## No money for a city?
+
+If the server has villages enabled, you can start with one instead:
+
+```
+/village create <name>
+```
+
+A [village](Villages) is free, keeps up to 4 plots and 8 people, and lives on the food and firewood
+you put in its granary rather than on a treasury. The price is one hour of vulnerability every day,
+starting a week after you found it — and it can grow into a full city later with `/village upgrade`.
+
 ## Claiming More Land
 
 Once your city is created, you can expand by claiming adjacent plots:
