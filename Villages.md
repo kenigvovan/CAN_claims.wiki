@@ -2,7 +2,7 @@
 
 A **village** is the small, cheap settlement a player starts with when a full city is out of reach.
 It is the same object as a city under the hood, so plots, permissions, the map and the interface all
-work the same way — but a village lives on supplies instead of money, stays out of politics
+work the same way - but a village lives on supplies instead of money, stays out of politics
 entirely, and pays for that with one hour of vulnerability every day.
 
 > Villages are **off by default**. A server enables them with `VILLAGE_ENABLED` in `claims.json`
