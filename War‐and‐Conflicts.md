@@ -194,7 +194,6 @@ Ignoring an ultimatum counts as a refusal after **48 hours** (`WAR_ULTIMATUM_EXP
 
 - Players from warring factions can attack each other on contested territory
 - PvP is automatically enabled between enemies during active battles
-- **Tournament plots** always have PvP enabled regardless of war status
 - Criminals can be attacked by city citizens at any time
 
 ## Time-Based PvP
