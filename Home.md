@@ -13,6 +13,7 @@
 - **Peace Terms** - End a war with reparations, the cession of a plot, or vassalage and tribute
 - **Heraldry** - Design a coat of arms for your city or alliance and fly it on your war flags
 - **Economy** - City treasuries, daily maintenance costs, plot fees, and trade integration
+- **Land Market** - Sell plots between cities at a fixed price or by auction, and auction off bankrupt cities
 - **Prison System** - Imprison enemy players with ransom mechanics
 - **Permissions** - Fine-grained access control for plots, cities, and groups
 - **Chat Channels** - City, local, and global chat with colored prefixes
@@ -40,6 +41,7 @@
 | [Shared Boats](Shared-Boats) | Sharing a tagged boat with your city or alliance |
 | [Prison System](Prison-System) | Imprisoning players and ransom mechanics |
 | [Economy](Economy) | Costs, fees, banks, and financial management |
+| [Land Market](Land-Market) | Selling plots between cities, auctions, and bankruptcy |
 | [Permissions & Ranks](Permissions-and-Ranks) | Role system, custom ranks, and access control |
 | [GUI](GUI) | Hotkeys, Pretty GUI tabs, Plot Info HUD, and world map |
 | [Commands](Commands) | Full list of all player and admin commands |
