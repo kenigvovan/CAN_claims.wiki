@@ -42,21 +42,26 @@ Every plot has three access groups, each with three permission types:
 **Mayor** (city creator/designated mayor):
 - All city permissions (full list below)
 
-**Leader** (alliance leader — mayor of capital city):
+**Leader** (alliance leader - mayor of capital city):
 - All alliance-specific permissions
+
+> **Upgrading a server:** the built-in groups are stored per world, and an update only adds whole
+> groups that are missing — a permission added to `MAYOR` by a new version does not appear in a
+> `MAYOR` group that already exists. After an update that introduces new permissions, grant them
+> explicitly (`/city rank addperm`) or let an admin refresh the group.
 
 ### Custom Ranks
 
 Cities can create custom ranks with selected permissions:
 
 ```
-/city rank create <rankName>                      — Create a new rank
-/city rank delete <rankName>                      — Delete a rank
-/city rank addperm <rankName> <permission>        — Add permission to rank
-/city rank removeperm <rankName> <permission>     — Remove permission from rank
-/city rank add <rankName> <playerName>            — Assign rank to player
-/city rank remove <rankName> <playerName>         — Remove rank from player
-/city rank list [playerName]                      — List ranks (or player's ranks)
+/city rank create <rankName>                      - Create a new rank
+/city rank delete <rankName>                      - Delete a rank
+/city rank addperm <rankName> <permission>        - Add permission to rank
+/city rank removeperm <rankName> <permission>     - Remove permission from rank
+/city rank add <rankName> <playerName>            - Assign rank to player
+/city rank remove <rankName> <playerName>         - Remove rank from player
+/city rank list [playerName]                      - List ranks (or player's ranks)
 ```
 
 ## Full Permission List
@@ -160,6 +165,17 @@ These permissions control what a player can do to plots in general and to their 
 | `CITY_PLOTSGROUP_SET_PVP` | Set group PvP |
 | `CITY_PLOTSGROUP_SET_FIRE` | Set group fire spread |
 | `CITY_PLOTSGROUP_SET_BLAST` | Set group blast |
+| `CITY_PLOTSGROUP_SET_FEE` | Set the daily fee the group's members pay |
+
+Accepting an announced fee raise needs no permission — it is every member's own decision.
+
+### Land Market
+| Permission | Description |
+|------------|-------------|
+| `CITY_SELL_PLOT_TO_CITY` | Offer the city's plots to other cities, and withdraw the offers |
+| `CITY_BUY_PLOT_FROM_CITY` | Buy plots from other cities and place bids |
+
+See [Land Market](Land-Market).
 
 ### Finance
 | Permission | Description |
