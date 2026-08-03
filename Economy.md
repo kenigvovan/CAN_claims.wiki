@@ -1,10 +1,10 @@
 # Economy
 
-CAN Claims includes an economic system with city treasuries, daily maintenance, fees, and integration with economy mod.
+CAN Claims includes a comprehensive economic system with city treasuries, daily maintenance, fees, and integration with economy mods.
 
 ## Currency
 
-The mod integrates with external economy mod via the `SELECTED_ECONOMY_HANDLER` configuration option. Currency values are mapped through `COINS_VALUES_TO_CODE` and `ID_TO_COINS_VALUES` settings.
+The mod integrates with external economy mods via the `SELECTED_ECONOMY_HANDLER` configuration option. Currency values are mapped through `COINS_VALUES_TO_CODE` and `ID_TO_COINS_VALUES` settings.
 
 ## City Treasury
 
@@ -15,12 +15,10 @@ Each city has its own bank account (prefixed with `#city_`). The treasury is use
 - City renaming
 
 ### City Banks
-1. City banks are created by placing a chest with a sign:
+City banks are created by placing a chest with a sign:
 - Only the mayor can create city banks
 - The sign text must match the city name
-- Banks can be relocated (the old one is destroyed)<br>
-
-2. Or are created automatically on city creation with `VIRTUAL_MONEY`
+- Banks can be relocated (the old one is destroyed)
 
 ## Alliance Treasury
 
@@ -86,11 +84,36 @@ Plot owners can set individual fees:
 /plot set fee <amount>
 ```
 
+### Plots Group Fees
+A plots group charges each of its members a daily fee, paid into the city treasury. The mayor pays
+nothing.
+```
+/c pg set fee <group> <amount>
+```
+Max fee: **50** coins (`MAX_PLOTSGROUP_FEE`).
+
+A group holds land other people build on, so a raise is never applied outright — it is **announced**:
+
+1. Everyone keeps paying the old rate for `PLOTSGROUP_FEE_RAISE_DELAY_HOURS` (24 hours by default;
+   `0` lets raises apply at once).
+2. Members who want to stay accept it with `/c pg acceptfee <group>`, or with the button on the
+   group's page in the player window.
+3. When the wait is over, whoever accepted moves to the new fee and **the rest leave the group**.
+
+Nobody is ever charged a rate they did not accept, including a member who was offline throughout.
+Lowering the fee costs nobody anything and takes effect immediately.
+
 ### Alliance Fees
 Alliance leaders can charge member cities:
 ```
 /alliance set fee <amount>
 ```
+
+## Land Market
+
+Cities can sell plots to one another, at a fixed price or through timed bidding, and a bankrupt city
+can be sold off instead of being demolished. All of it is off by default. See
+[Land Market](Land-Market).
 
 ## Debt System
 
@@ -99,6 +122,8 @@ Alliance leaders can charge member cities:
 - When max debt is reached:
   - Citizens may be removed if `DELETE_CITIZEN_FROM_CITY_IF_DOESN_PAY_FEE` is true
   - City may be deleted if `DELETE_CITY_IF_DOESN_PAY_FEE` is true (disabled by default)
+  - With `CITY_BANKRUPTCY_MODE` set, its land goes to auction first — see
+    [Land Market](Land-Market#bankruptcy)
 
 ## Permissions
 
