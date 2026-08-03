@@ -145,7 +145,14 @@ minus the features a village does not have.
 | `/c pg set pvp` | `on/off` | Set group PvP |
 | `/c pg set fire` | `on/off` | Set group fire spread |
 | `/c pg set blast` | `on/off` | Set group blast |
+| `/c pg set fee` | `<group> <amount>` | Daily fee the members pay. A raise waits for them to accept it |
 | `/c pg set permissions` | `...` | Set group permissions (alias: `p`) |
+| `/c pg acceptfee` | `<group>` | Agree to an announced fee raise of a group you are in |
+
+A raise is only ever announced: everyone keeps paying the old rate for a waiting period, and when it
+is over the members who accepted move to the new fee and the rest leave the group. See
+[Economy](Economy#plots-group-fees). In the GUI the button sits on the group's own page — open the
+group from the plot groups list.
 
 ### War (`/c war`)
 
@@ -214,6 +221,27 @@ minus the features a village does not have.
 | `/plot set type` | `<type>` | Set plot type |
 
 **Plot types:** `default`, `farm`, `temple`, `summon`, `embassy`, `tavern`, `tournament`, `camp`, `prison`
+
+### Land Market (city to city)
+
+Selling a plot to another **city** — the land changes hands together with the ground it stands on.
+Off by default (`CITY_PLOT_TRADE_ENABLED`); auctions need `CITY_PLOT_AUCTION_ENABLED` on top of it.
+See [Land Market](Land-Market).
+
+| Command | Arguments | Description |
+|---------|-----------|-------------|
+| `/plot citysell` | `<price> [audience] [cityName]` | Offer the plot you stand on to other cities at a fixed price |
+| `/plot citynfs` | - | Withdraw the plot from the market |
+| `/plot citybuy` | `[plotX plotZ] [expectedPrice]` | Buy an offered plot (coordinates only if remote buying is on) |
+| `/plot auction` | `<startPrice> <hours> [increment] [buyout] [audience] [cityName]` | Put the plot up for timed bidding |
+| `/plot auctioncancel` | - | Withdraw the lot (impossible once a bid has been placed) |
+| `/plot bid` | `<amount> [plotX plotZ]` | Bid on a plot lot |
+| `/plot bidcity` | `<cityName> <amount>` | Bid on a bankrupt city put up whole |
+| `/plot auctioninfo` | `[plotX plotZ]` | State of the lot: price, current bid, time left |
+
+**Audience:** `everyone`, `nonhostile` (nobody you are in a conflict with), `allies`, `city` (one
+named city, given as the next argument). Omitted, it is **`allies`** — a forgotten argument never
+widens the offer.
 
 ## Alliance Commands (`/alliance` or `/a`)
 
