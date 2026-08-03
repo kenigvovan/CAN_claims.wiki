@@ -1,6 +1,6 @@
-# CAN Claims
+# C&N Claims
 
-**CAN Claims** is a comprehensive land claiming, city management, and diplomacy mod for [Vintage Story](https://www.vintagestory.at/). It adds a full-featured territorial governance system with cities, alliances, warfare, economy, and more.
+**C&N Claims** is a comprehensive land claiming, city management, and diplomacy mod for [Vintage Story](https://www.vintagestory.at/). It adds a full-featured territorial governance system with cities, alliances, warfare, economy, and more.
 
 ## Key Features
 
