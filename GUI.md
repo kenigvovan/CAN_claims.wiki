@@ -43,7 +43,9 @@ The top row holds icon buttons; hover any icon for a tooltip.
 | Conflicts / Conflict info | Alliance or City | Running wars, their score, battle windows and parties |
 | Conflict letters | Conflicts | War declarations, peace offers, ultimatums and their replies |
 | Union letters | Alliance | Union offers and dissolutions between alliances |
-| Plot group info / invites | Plot Groups | A single group's members and permissions; pending invitations |
+| Plot group info / invites | Plot Groups | A single group's members and permissions, its fee and the button to accept an announced raise; pending invitations |
+| Land market | City | Plots other cities offer at a fixed price - see [Land Market](Land-Market) |
+| Bids / Past deals | Land market | Running auctions, and the record of closed deals |
 
 Anything the window does is also available as a chat command - see [Commands](Commands).
 
