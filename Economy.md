@@ -1,6 +1,6 @@
 # Economy
 
-CAN Claims includes a comprehensive economic system with city treasuries, daily maintenance, fees, and integration with economy mods.
+C&N Claims includes a comprehensive economic system with city treasuries, daily maintenance, fees, and integration with economy mods.
 
 ## Currency
 
