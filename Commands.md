@@ -1,304 +1,280 @@
-# Commands Reference
+# Commands
 
-Complete list of all commands in CAN Claims. Commands use `/` prefix.
+Every player command on one page. `<x>` is required, `[x]` is optional. Admin commands are on
+[[Admin Guide|Admin-Guide]].
 
-## Chat Commands
+Commands that start with a **dot** (`.claimsborders`) are client commands: they only change what you
+see.
 
-| Command | Description |
-|---------|-------------|
-| `/gc` | Switch to Global chat |
-| `/cc` | Switch to City chat |
-| `/lc` | Switch to Local chat (100 block range) |
+## Chat and answers
 
-## Citizen Commands (`/citizen` or `/ci`)
+| Command | What it does |
+|---|---|
+| `/gc` / `/cc` / `/lc` | Switch to global, city or local chat (local: 100 blocks) |
+| `/agree` | Confirm what the mod asked you to confirm (a purchase, a deletion, a type change…) |
+| `/accept [city]` / `/deny [city]` | Answer a city invitation |
+| `/plotsgroupaccept <city> <group>` / `/plotsgroupdeny <city> <group>` | Answer a plot group invitation |
+| `/plotsgroupleave [city] [group]` | Leave a plot group; with no arguments, list yours |
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/ci info` | `<player>` | View player information |
-| `/ci prices` | - | List all costs and prices |
-| `/ci nextdaytimer` | - | Time until next mod day (alias: `ndt`) |
-| `/ci invitelist` | - | List your pending city invitations |
-| `/ci friend info` | - | Show your friends list |
-| `/ci friend add` | `<player>` | Add a friend |
-| `/ci friend remove` | `<player>` | Remove a friend |
+## Citizen (`/citizen`, `/ci`)
 
-## Agreement Commands
+| Command | What it does |
+|---|---|
+| `/ci info <player>` | A player's city, titles and plots |
+| `/ci prices` | Every current cost |
+| `/ci nextdaytimer` | Time until the next daily charge (alias `ndt`) |
+| `/ci invitelist [page]` | Your pending city invitations |
+| `/ci friend info` / `add <player>` / `remove <player>` | Your friends, who get the `friend` rights on your plots |
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/agree` | - | Accept all pending agreements |
-| `/accept` | `[cityName]` | Accept a city invitation |
-| `/deny` | `[cityName]` | Deny a city invitation |
-| `/plotsgroupaccept` | `<city> <group>` | Accept plots group invitation |
-| `/plotsgroupleave` | `<city> <group>` | Leave a plots group |
+## Village (`/village`, `/v`)
 
-## Village Commands (`/village` or `/v`)
+| Command | What it does |
+|---|---|
+| `/v create <name>` | Found a village (alias `new`) |
+| `/v info` | Your village, its supplies and raid hour |
+| `/v upgrade` | Turn it into a city |
+| `/v abandon` | Dissolve it |
 
-See [Villages](Villages) for what a village is and how it differs from a city.
+Everything else uses the ordinary `/city` commands. See [[Villages]].
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/v create` | `<name>` | Found a village (alias: `new`) |
-| `/v info` | - | Your village, including its daily raid window |
-| `/v upgrade` | - | Turn the village into a full city |
-| `/v abandon` | - | Dissolve the village |
-
-Everything else — claiming plots, inviting people, settings — uses the ordinary `/city` commands,
-minus the features a village does not have.
-
-## City Commands (`/city` or `/c`)
+## City (`/city`, `/c`)
 
 ### General
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/c create` | `<name>` | Create a new city (alias: `new`) |
-| `/c delete` | - | Delete your city |
-| `/c list` | - | List all cities |
-| `/c here` | - | City info at current plot |
-| `/c info` | `<city>` | Detailed city info |
-| `/c join` | - | Join an open city |
-| `/c leave` | - | Leave your city |
-| `/c claim` | - | Claim current plot for city |
-| `/c unclaim` | - | Unclaim current city plot |
-| `/c extraplot` | - | Buy an extra plot |
-| `/c outpost` | - | Buy an outpost plot |
-| `/c invite` | `<player>` | Invite player to city |
-| `/c uninvite` | `<player>` | Cancel invitation |
-| `/c kick` | `<player>` | Kick player from city |
-| `/c inviteaccept` | `<alliance>` | Accept alliance invitation |
-| `/c invitesent` | `[page]` | List sent invitations |
+| Command | What it does |
+|---|---|
+| `/c create <name>` | Found a city (alias `new`) |
+| `/c delete` | Delete your city, then `/agree` |
+| `/c list` | All cities |
+| `/c info <city>` | A city's details |
+| `/c here` | The city on this plot |
+| `/c join <city>` | Join an open city |
+| `/c leave` | Leave your city |
+| `/c invite <player>` / `uninvite <player>` | Invite a player, or take it back |
+| `/c invitesent [page]` | Invitations your city sent |
+| `/c kick <player>` | Remove a citizen |
+| `/c inviteaccept <alliance>` | Accept an alliance's invitation for your city |
 
-### City Settings (`/c set`)
+### Land
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/c set name` | `<name>` | Rename city |
-| `/c set open` | `on/off` | Toggle open/closed |
-| `/c set mayor` | `<player>` | Transfer mayor role |
-| `/c set fee` | `<amount>` | Set citizen fee |
-| `/c set pvp` | `on/off` | Toggle PvP |
-| `/c set fire` | `on/off` | Toggle fire spread |
-| `/c set blast` | `on/off` | Toggle explosions |
-| `/c set color` | `<color>` | Set city color |
-| `/c set colorint` | `<int>` | Set city color (integer) |
-| `/c set title` | `<player> <title>` | Set citizen title |
-| `/c set invmsg` | `[message]` | Set invitation message |
-| `/c set permissions` | `<group> <perm> <on/off>` | Set default permissions (alias: `p`) |
-| `/c set emblem` | `[layers]` | Set the coat of arms, e.g. `color_red;cross_white`; empty clears it |
-| `/c set boatshare` | `personal\|city\|alliance` | Who may use the boat you are looking at |
-| `/c set respawn` | `nearest\|home\|camp` | Where you reappear after death |
-| `/c set info` | - | View city settings |
+| Command | What it does |
+|---|---|
+| `/c claim` | Claim the plot you stand on |
+| `/c unclaim` | Give it back to the wild |
+| `/c extraplot` | Buy one more plot above the level limit |
+| `/c outpost` | Claim a plot that does not touch the city |
+
+### Treasury
+
+| Command | What it does |
+|---|---|
+| `/c balance` | The city's money |
+| `/c deposit` | Put the coins in your hand into the treasury. A debt is paid off first |
+| `/c withdraw <amount>` | Take money out (needs `CITY_WITHDRAW_MONEY`) |
+
+With real money (bank chests) deposits and withdrawals go through the city's bank chest instead.
+
+### Settings (`/c set`)
+
+| Command | What it does |
+|---|---|
+| `/c set name <name>` | Rename the city |
+| `/c set open on\|off` | Let anyone join |
+| `/c set mayor <player>` | Hand the city over |
+| `/c set fee <amount>` | Daily fee every citizen pays |
+| `/c set pvp\|fire\|blast on\|off` | Defaults for the city's plots |
+| `/c set nomobspawn on\|off` | Keep hostile mobs off newly claimed plots |
+| `/c set neutral on\|off` | Neutrality — see [[Cities\|Cities#neutrality]] |
+| `/c set permissions <group> <use\|build\|attack> on\|off` | Default rights (alias `p`) |
+| `/c set color <name>` / `colorint <int>` | The city's colour |
+| `/c set title <player> <title>` | A citizen's title |
+| `/c set invmsg [text]` | Text sent with invitations |
+| `/c set emblem [layers]` | Coat of arms; empty clears it — see [[Heraldry]] |
+| `/c set boatshare personal\|city\|alliance` | Who may use the boat you look at — see [[Shared Boats\|Shared-Boats]] |
+| `/c set respawn nearest\|home\|camp` | Where you respawn |
+| `/c set info` | Current settings |
 
 ### Ranks (`/c rank`)
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/c rank create` | `<name>` | Create custom rank |
-| `/c rank delete` | `<name>` | Delete rank |
-| `/c rank add` | `<rank> <player>` | Assign rank to player |
-| `/c rank remove` | `[rank] [player]` | Remove rank from player |
-| `/c rank addperm` | `<rank> <perms>` | Add permission to rank |
-| `/c rank removeperm` | `<rank> <perms>` | Remove permission from rank |
-| `/c rank list` | `[player]` | List ranks |
+| Command | What it does |
+|---|---|
+| `/c rank create <rank>` / `delete <rank>` | Make or remove a rank |
+| `/c rank addperm <rank> <perms…>` / `removeperm <rank> <perms…>` | Change what a rank may do |
+| `/c rank add <rank> <player>` / `remove [rank] [player]` | Give or take a rank |
+| `/c rank list [player]` | Ranks of the city or of a player |
 
-### Prison (`/c prison`)
+### Prison and criminals
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/c prison list` | - | List prison cells |
-| `/c prison addcell` | `<x> <y> <z>` | Add a prison cell |
-| `/c prison removecell` | `<number>` | Remove cell by number |
-| `/c prison cremovecell` | `<x> <y> <z>` | Remove cell by coordinates |
+| Command | What it does |
+|---|---|
+| `/c prison list` | Prison cells |
+| `/c prison addcell` | Add a cell where you stand |
+| `/c prison removecell <number>` / `cremovecell <x> <y> <z>` | Remove a cell |
+| `/c criminal list` / `add <player>` / `remove <player>` | The city's criminals |
 
-### Criminals (`/c criminal`)
+### Summon points (`/c summon`)
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/c criminal list` | - | List criminals |
-| `/c criminal add` | `<player>` | Mark as criminal |
-| `/c criminal remove` | `<player>` | Remove criminal status |
+| Command | What it does |
+|---|---|
+| `/c summon list` | All points |
+| `/c summon set point` | Put a point where you stand |
+| `/c summon set name <name>` / `cname [x y z] <name>` | Name a point |
+| `/c summon use <name>` | Teleport there |
 
-### Summon (`/c summon`)
+### Plot groups (`/c plotsgroup`, `/c pg`)
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/c summon list` | - | List summon points |
-| `/c summon set point` | - | Set summon at current location |
-| `/c summon set name` | `<name>` | Name the summon point |
-| `/c summon set cname` | `[x y z] <name>` | Name summon by coordinates |
-| `/c summon use` | `<name>` | Teleport to summon point |
+| Command | What it does |
+|---|---|
+| `/c pg create <group>` / `delete <group>` / `list` | Groups of the city |
+| `/c pg plotadd <group>` / `plotremove <group>` | Add or remove the plot you stand on |
+| `/c pg add <group> <player>` / `unadd <group> <player>` | Invite a member, or take it back |
+| `/c pg kick <group> <player>` / `listplayers <group>` | Members |
+| `/c pg set pvp\|fire\|blast\|nomobspawn <group> on\|off` | The group's flags |
+| `/c pg set permissions <group> citizen <build\|use\|attack> on\|off` | Members' rights (alias `p`) |
+| `/c pg set fee <group> <amount>` | Daily membership fee |
+| `/c pg acceptfee <group>` | Agree to an announced raise |
 
-### Plot Groups (`/c plotsgroup` or `/c pg`)
+See [[Plot Groups|Plot-Groups]].
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/c pg create` | `<name>` | Create plot group |
-| `/c pg delete` | `<name>` | Delete plot group |
-| `/c pg list` | - | List plot groups |
-| `/c pg listplayers` | `<name>` | List group members |
-| `/c pg add` | `<group> <player>` | Add player to group |
-| `/c pg unadd` | `<group> <player>` | Remove player from group |
-| `/c pg kick` | `<group> <player>` | Kick player from group |
-| `/c pg plotadd` | `<group>` | Add current plot to group |
-| `/c pg plotremove` | `<group>` | Remove current plot from group |
-| `/c pg set pvp` | `on/off` | Set group PvP |
-| `/c pg set fire` | `on/off` | Set group fire spread |
-| `/c pg set blast` | `on/off` | Set group blast |
-| `/c pg set fee` | `<group> <amount>` | Daily fee the members pay. A raise waits for them to accept it |
-| `/c pg set permissions` | `...` | Set group permissions (alias: `p`) |
-| `/c pg acceptfee` | `<group>` | Agree to an announced fee raise of a group you are in |
+### War (`/c war`, `/c w`)
 
-A raise is only ever announced: everyone keeps paying the old rate for a waiting period, and when it
-is over the members who accepted move to the new fee and the rest leave the group. See
-[Economy](Economy#plots-group-fees). In the GUI the button sits on the group's own page — open the
-group from the plot groups list.
+For a city without an alliance. Alliances use `/alliance conflict`.
 
-### War (`/c war`)
+| Command | What it does |
+|---|---|
+| `/c war declare <target>` | Declare war (alias `d`) |
+| `/c war revoke <target>` | Withdraw the declaration (alias `r`) |
+| `/c war accept <target>` / `deny <target>` | Answer a declaration (alias `a`) |
+| `/c war offerstop` / `acceptstop` / `denystop <target>` | Peace without terms |
+| `/c war offerpeace <target> none\|reparations <amount>\|vassalage\|cession` | Peace with terms (cession: stand on the plot) |
+| `/c war cession accept\|deny <target>` | Confirm or refuse ceding your plot that your alliance's peace demands |
+| `/c war cb` | Whom you hold a casus belli against |
+| `/c war vassals` / `rebel` | Your overlord and vassals; break free |
+| `/c war claimcamp` / `unclaimcamp` / `camptp` | War camps |
+| `/c war bounty place <player> <amount>` / `cancel <player>` / `list <player>` | Bounties |
+| `/c war nap offer <target> [days]` / `accept` / `deny` / `list` / `break` | Non-aggression pacts |
+| `/c war ultimatum offer <target> money <amount>` / `offer <target> plot` | Demand money or the plot you stand on |
+| `/c war ultimatum accept` / `deny <target>` / `list` | Answer an ultimatum; list your justifications |
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/c war declare` | `<target>` | Declare war (alias: `d`) |
-| `/c war revoke` | `<target>` | Revoke declaration (alias: `r`) |
-| `/c war accept` | `<target>` | Accept war (alias: `a`) |
-| `/c war deny` | `<target>` | Deny war |
-| `/c war offerstop` | `<target>` | Offer peace |
-| `/c war acceptstop` | `<target>` | Accept peace |
-| `/c war denystop` | `<target>` | Deny peace offer |
-| `/c war offerpeace` | `<target> none\|reparations <amount>\|vassalage\|cession` | Offer peace with terms (cession: stand on the plot) |
-| `/c war cb` | - | List whom you hold a casus belli against |
-| `/c war vassals` | - | Show your overlord and your vassals |
-| `/c war rebel` | - | Break free from your overlord |
+See [[War and Conflicts|War-and-Conflicts]].
 
-#### Camps and bounties
+## Plot (`/plot`)
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/c war claimcamp` | - | Claim a war camp on the free plot you stand on |
-| `/c war unclaimcamp` | - | Remove the camp you stand on |
-| `/c war camptp` | - | Teleport to your city's war camp (channelled) |
-| `/c war bounty place` | `<player> <amount>` | Put a bounty on a player's head |
-| `/c war bounty cancel` | `<player>` | Withdraw your own bounty and get it refunded |
-| `/c war bounty list` | `<player>` | Show the bounty standing on a player |
+| Command | What it does |
+|---|---|
+| `/plot here` | Everything about the plot you stand on |
+| `/plot borders on\|off` | Highlight its borders |
+| `/plot claim` | Buy the plot you stand on, then `/agree` |
+| `/plot unclaim` | Give your plot back to the city |
+| `/plot fs <price>` / `nfs` | Put it up for sale to citizens, or take it off (aliases `forsale`, `notforsale`) |
+| `/plot set permissions <group> <use\|build\|attack> on\|off` | Access rights (alias `p`) |
+| `/plot set pvp\|fire\|blast\|nomobspawn on\|off` | Flags |
+| `/plot set name <name>` | Name it |
+| `/plot set fee <amount>` | Daily tax the owner pays |
+| `/plot set type <type>` | Change the type, then `/agree` |
 
-#### Non-aggression pacts (`/c war nap`)
+Types: `default`, `temple`, `farm`, `orchard`, `summon`, `embassy`, `tavern`, `prison`. See [[Plots]].
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/c war nap offer` | `<target> [days]` | Offer a pact (default 14 days) |
-| `/c war nap accept` | `<target>` | Accept a pact offer |
-| `/c war nap deny` | `<target>` | Deny a pact offer |
-| `/c war nap list` | - | List your active pacts |
-| `/c war nap break` | `<target>` | Break a pact early (penalty + casus belli for them) |
+### Land market (city to city)
 
-#### Ultimatums (`/c war ultimatum`)
+| Command | What it does |
+|---|---|
+| `/plot citysell <price> [audience] [city]` | Offer the plot you stand on to other cities |
+| `/plot citynfs` | Withdraw the offer |
+| `/plot citybuy [plotX plotZ] [expectedPrice]` | Buy an offered plot |
+| `/plot auction <startPrice> <hours> [increment] [buyout] [audience] [city]` | Timed bidding |
+| `/plot auctioncancel` | Withdraw the lot (not once a bid is placed) |
+| `/plot bid <amount> [plotX plotZ]` | Bid on a plot |
+| `/plot bidcity <city> <amount>` | Bid on a bankrupt city sold whole |
+| `/plot auctioninfo [plotX plotZ]` | State of a lot |
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/c war ultimatum offer` | `<target> money <amount>` / `<target> plot` | Demand money, or the plot you stand on |
-| `/c war ultimatum accept` | `<target>` | Comply |
-| `/c war ultimatum deny` | `<target>` | Refuse (grants them a justified war) |
-| `/c war ultimatum list` | - | Justifications you hold from refused ultimatums |
+Audience: `everyone`, `nonhostile`, `allies` (the default), `city` (then the city's name). See
+[[Land Market|Land-Market]].
 
-## Plot Commands (`/plot`)
+## Sub-plot (`/subplot`, `/sp`)
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/plot here` | - | View current plot info |
-| `/plot borders` | `on/off` | Toggle plot border display |
-| `/plot claim` | - | Claim plot (personal) |
-| `/plot unclaim` | - | Unclaim plot |
-| `/plot fs` | `[price]` | Set plot for sale (alias: `forsale`) |
-| `/plot nfs` | - | Remove from sale (alias: `notforsale`) |
-| `/plot innerclaim` | - | Manage inner claims (taverns) |
-| `/plot plotmsgs` | `0-3` | Message display mode |
-| `/plot set permissions` | `<group> <perm> <on/off>` | Set permissions (alias: `p`) |
-| `/plot set pvp` | `on/off` | Toggle PvP |
-| `/plot set fire` | `on/off` | Toggle fire spread |
-| `/plot set blast` | `on/off` | Toggle explosions |
-| `/plot set name` | `<name>` | Set plot name |
-| `/plot set fee` | `<amount>` | Set plot fee |
-| `/plot set type` | `<type>` | Set plot type |
+`[name]` can be left out: the sub-plot you look at, stand in, or picked with the wand is used.
 
-**Plot types:** `default`, `farm`, `temple`, `summon`, `embassy`, `tavern`, `tournament`, `camp`, `prison`
+| Command | What it does |
+|---|---|
+| `/sp wand` | Get the sub-plot wand |
+| `/sp pos1` / `pos2` / `clearsel` | Mark corners at the block you look at, or forget them |
+| `/sp create <name>` | Make a sub-plot of the marked box |
+| `/sp addbox [name]` / `cutbox [name]` | Add or cut out the marked box |
+| `/sp delete [name]` | Remove it |
+| `/sp setowner <player> [name]` / `clearowner [name]` | Give it to a citizen, or take it back |
+| `/sp addmember <player> [name]` / `removemember <player> [name]` | Share it |
+| `/sp perm <citizen\|stranger\|ally\|friend> <use\|build\|attack> on\|off [name]` | Its rights |
+| `/sp preset private\|shop\|open [name]` | Rights in one go |
+| `/sp group <plotsGroup> [name]` / `ungroup [name]` | Put it into a plot group |
+| `/sp fs <price> [name]` / `nfs [name]` | Sale to citizens |
+| `/sp tax <amount> [name]` | Daily tax |
+| `/sp buy [name] [price] [tax]` | Buy it |
+| `/sp giveback [name]` | Give yours back |
+| `/sp accepttax [name]` | Agree to an announced raise |
+| `/sp info [name]` / `list` | About one, or all of your city's |
 
-### Land Market (city to city)
+See [[Sub-Plots]].
 
-Selling a plot to another **city** — the land changes hands together with the ground it stands on.
-Off by default (`CITY_PLOT_TRADE_ENABLED`); auctions need `CITY_PLOT_AUCTION_ENABLED` on top of it.
-See [Land Market](Land-Market).
-
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/plot citysell` | `<price> [audience] [cityName]` | Offer the plot you stand on to other cities at a fixed price |
-| `/plot citynfs` | - | Withdraw the plot from the market |
-| `/plot citybuy` | `[plotX plotZ] [expectedPrice]` | Buy an offered plot (coordinates only if remote buying is on) |
-| `/plot auction` | `<startPrice> <hours> [increment] [buyout] [audience] [cityName]` | Put the plot up for timed bidding |
-| `/plot auctioncancel` | - | Withdraw the lot (impossible once a bid has been placed) |
-| `/plot bid` | `<amount> [plotX plotZ]` | Bid on a plot lot |
-| `/plot bidcity` | `<cityName> <amount>` | Bid on a bankrupt city put up whole |
-| `/plot auctioninfo` | `[plotX plotZ]` | State of the lot: price, current bid, time left |
-
-**Audience:** `everyone`, `nonhostile` (nobody you are in a conflict with), `allies`, `city` (one
-named city, given as the next argument). Omitted, it is **`allies`** — a forgotten argument never
-widens the offer.
-
-## Alliance Commands (`/alliance` or `/a`)
+## Alliance (`/alliance`, `/a`)
 
 ### General
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/a create` | `<name>` | Create alliance (alias: `new`) |
-| `/a delete` | - | Delete alliance (alias: `remove`) |
-| `/a leave` | - | Leave alliance (alias: `l`) |
-| `/a kick` | `<city>` | Kick city from alliance |
-| `/a invite` | `<city>` | Invite city |
-| `/a listinvites` | - | List pending invitations |
+| Command | What it does |
+|---|---|
+| `/a create <name>` | Found an alliance (alias `new`) |
+| `/a delete` | Dissolve it (alias `remove`) |
+| `/a leave` | Your city leaves (alias `l`) |
+| `/a invite <city>` / `kick <city>` / `listinvites [page]` | Member cities |
+| `/a balance` / `deposit` / `withdraw <amount>` | The alliance treasury |
 
-### Alliance Settings (`/a set`)
+### Settings (`/a set`)
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/a set name` | `<name>` | Rename alliance |
-| `/a set fee` | `<amount>` | Set alliance fee |
-| `/a set capital` | `<city>` | Change capital city |
-| `/a set prefix` | `<prefix>` | Set chat prefix (max 3 chars) |
-| `/a set emblem` | `[layers]` | Set the alliance coat of arms; empty clears it |
+| Command | What it does |
+|---|---|
+| `/a set name <name>` | Rename |
+| `/a set fee <amount>` | Daily fee member cities pay |
+| `/a set capital <city>` | Move the capital |
+| `/a set prefix [text]` | Chat prefix (up to 3 characters) |
+| `/a set emblem [layers]` | Coat of arms |
+| `/a set neutral on\|off` | Neutrality |
 
-### Conflicts (`/a conflict`)
+### Conflicts (`/a conflict`, `/a c`)
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/a conflict declare` | `<alliance>` | Declare conflict (alias: `d`) |
-| `/a conflict revoke` | `<alliance>` | Revoke conflict (alias: `r`) |
-| `/a conflict accept` | `<alliance>` | Accept conflict (alias: `a`) |
-| `/a conflict deny` | `<alliance>` | Deny conflict |
-| `/a conflict offerstop` | `<alliance>` | Offer peace |
-| `/a conflict acceptstop` | `<alliance>` | Accept peace |
-| `/a conflict denystop` | `<alliance>` | Deny peace |
+| Command | What it does |
+|---|---|
+| `/a c declare` / `revoke` / `accept` / `deny <alliance>` | Start a war |
+| `/a c offerstop <alliance> [none\|reparations <amount>\|vassalage]` | Offer peace, with terms |
+| `/a c acceptstop` / `denystop <alliance>` | Answer a peace offer |
+| `/a c cb` | Your casus belli |
+| `/a c nap …` / `ultimatum …` | Same as the city versions |
 
 ### Unions (`/a union`)
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/a union declare` | `<alliance>` | Propose union (alias: `d`) |
-| `/a union accept` | `<alliance>` | Accept union (alias: `ac`) |
-| `/a union decline` | `<alliance>` | Decline union (alias: `dn`) |
-| `/a union revoke` | `<alliance>` | Revoke union (alias: `r`) |
+| Command | What it does |
+|---|---|
+| `/a union declare <alliance>` | Propose a union (alias `d`) |
+| `/a union accept` / `decline <alliance>` | Answer a proposal (aliases `ac`, `dn`) |
+| `/a union revoke <alliance>` | Denounce it; takes effect after a delay (alias `r`) |
+| `/a union cancelbreak <alliance>` | Call the denunciation off |
+| `/a union dissolve <alliance>` | End it by mutual consent, at once |
 
-## Map Command
+See [[Alliances]].
 
-| Command | Description |
-|---------|-------------|
-| `/cmap` | Open city map display |
+## Client commands
 
-## HUD Toggles (client)
+| Command | What it does |
+|---|---|
+| `.claimsbanner` | City banner on/off |
+| `.claimsborders` | Border grid on/off |
+| `.claimsmarkers` | Plot markers on/off |
+| `.claimsplotpanel` | Open the plot panel on every plot change |
+| `.claimshud` / `.warhud` / `.bounties` | Balance, war score and bounty board panels |
+| `.claimshudedit` | Move the HUD panels |
 
-| Command | Description |
-|---------|-------------|
-| `/claimshud` | Toggle the balance panel |
-| `/warhud` | Toggle the live war score panel |
-| `/bounties` | Toggle the bounty board |
+See [[GUI]].
 
-The choice is remembered between sessions. See [GUI](GUI) for the hotkeys.
+## See also
+- [[Admin Guide|Admin-Guide]]
+- [[GUI]]
+- [[Getting Started|Getting-Started]]
