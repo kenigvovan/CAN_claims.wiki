@@ -1,122 +1,153 @@
 # Admin Guide
 
-Server administrators can use the `/cadmin` command to manage cities, plots, and world settings. All admin commands require the `controlserver` privilege and membership in a role listed in `ROLE_CODES_WITH_ADMIN_RIGHTS` (default: `admin`).
+Admin tools: `/cadmin` commands and the settings that can be changed while the server runs.
 
-## Event Triggers
+## Access
 
-| Command | Description |
-|---------|-------------|
-| `/cadmin nday` | Trigger new day processing (fees, maintenance, etc.) |
-| `/cadmin nhour` | Trigger new hour processing |
-| `/cadmin backup` | Create a manual database backup |
+`/cadmin` needs the `controlserver` privilege **and** a role listed in `ROLE_CODES_WITH_ADMIN_RIGHTS`
+(default: `admin`). Admins also see the **Administration** tab of the main window
+(**Ctrl+Shift+U**): world flags, cities, settings, prices and players.
 
-## City Administration (`/cadmin city`)
+## Daily and hourly processing
 
-### Creating and Deleting
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/cadmin city new` | `<player> <cityName>` | Create a city for a player |
-| `/cadmin city delete` | `<cityName>` | Delete a city |
+| Command | What it does |
+|---|---|
+| `/cadmin nday` | Run the daily charge now: upkeep, fees, taxes, debt |
+| `/cadmin nhour` | Run the hourly tick now: prison hours, village supplies, announced raises |
+| `/cadmin backup` | Make a manual backup — see [[Backups]] |
+| `/cadmin diag <player>` | A player's city, mayor state and permissions, for debugging |
 
-### Claiming Land
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/cadmin city claim` | `<player> <cityName>` | Claim current plot for a city |
-| `/cadmin city radiusclaim` | `<player> <cityName> <radius>` | Claim plots in a radius |
-| `/cadmin city unclaim` | - | Unclaim current plot |
+## Cities (`/cadmin city`)
 
-### Player Management
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/cadmin city add` | `<player> <cityName>` | Add player to a city |
-| `/cadmin city kick` | `<player> <cityName>` | Remove player from a city |
+| Command | What it does |
+|---|---|
+| `/cadmin city new <city>` | Found a city with no mayor on the plot you stand on |
+| `/cadmin city delete <city>` | Delete a city |
+| `/cadmin city claim <city>` | Claim the plot you stand on for the city |
+| `/cadmin city radiusclaim <city> <radius>` | Claim every plot around you within the radius |
+| `/cadmin city unclaim <city>` | Unclaim the plot you stand on |
+| `/cadmin city add <city> <player>` | Put a player into the city |
+| `/cadmin city kick <city> <player>` | Remove a player from the city |
 
-### City Settings
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/cadmin city set name` | `<cityName>` | Rename a city |
-| `/cadmin city set mayor` | `<player>` | Set city mayor |
-| `/cadmin city set pvp` | `on/off` | Toggle city PvP |
-| `/cadmin city set fire` | `on/off` | Toggle city fire spread |
-| `/cadmin city set blast` | `on/off` | Toggle city explosions |
-| `/cadmin city set open` | `on/off` | Toggle open/closed |
-| `/cadmin city set fee` | `<amount>` | Set city fee |
-| `/cadmin city set technical` | `on/off` | Toggle technical city status |
-| `/cadmin city set bonusclaims` | `<amount>` | Set bonus claim plots |
-| `/cadmin city set tier` | `<cityName> city\|village` | Move a settlement between city and [village](Villages) |
+### City settings (`/cadmin city set`)
 
-Turning a city into a village gives it a village pole and a granary automatically — without them it
-would neither need supplies nor have a raid window. Turning a village into a city takes both down
-and drops what was stored.
+| Command | What it does |
+|---|---|
+| `/cadmin city set name <city> <newName>` | Rename |
+| `/cadmin city set mayor <city> <player>` | Change the mayor |
+| `/cadmin city set pvp\|fire\|blast\|nomobspawn <city> on\|off` | City defaults |
+| `/cadmin city set open <city> on\|off` | Open or closed |
+| `/cadmin city set fee <city> <amount>` | Citizen fee |
+| `/cadmin city set technical <city> on\|off` | A technical city pays no upkeep — for spawn towns and NPC cities |
+| `/cadmin city set bonusclaims <city> <amount>` | Extra plots on top of the level |
+| `/cadmin city set tier <city> city\|village` | Turn a city into a [[village\|Villages]] or back |
 
-## Plot Administration (`/cadmin plot`)
+Turning a city into a village gives it a village pole and a granary. Turning a village into a city
+takes both down and drops what was stored.
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/cadmin plot set permissions` | `...` | Set plot permissions (alias: `p`) |
-| `/cadmin plot set pvp` | `on/off` | Toggle plot PvP |
-| `/cadmin plot set fire` | `on/off` | Toggle plot fire spread |
-| `/cadmin plot set blast` | `on/off` | Toggle plot explosions |
-| `/cadmin plot type` | `<plotType>` | Set plot type |
-| `/cadmin plot fee` | `<amount>` | Set plot fee |
-| `/cadmin plot fs` | `<price>` | Force set plot for sale |
+## Plots (`/cadmin plot`)
 
-## World Settings (`/cadmin world`)
+These work on the plot you stand on and ignore the usual rules (disabled types included).
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/cadmin world info` | - | Display world statistics |
-| `/cadmin world set blastew` | `on/off` | Blast everywhere |
-| `/cadmin world set pvpew` | `on/off` | PvP everywhere |
-| `/cadmin world set fireew` | `on/off` | Fire everywhere |
-| `/cadmin world set pvpfb` | `on/off` | PvP fallback |
-| `/cadmin world set firefb` | `on/off` | Fire fallback |
-| `/cadmin world set blastfb` | `on/off` | Blast fallback |
+| Command | What it does |
+|---|---|
+| `/cadmin plot set permissions <group> <type> on\|off` | Access rights (alias `p`) |
+| `/cadmin plot set pvp\|fire\|blast\|nomobspawn on\|off` | Flags |
+| `/cadmin plot type <type>` | Any type, including `mainplot` |
+| `/cadmin plot fee <amount>` | Plot tax |
+| `/cadmin plot fs <price>` | Put it up for sale |
 
-## War Administration
+## World flags (`/cadmin world`)
 
-| Command | Arguments | Description |
-|---------|-----------|-------------|
-| `/cadmin startwar` | `<party1> <party2>` | Force start a war between two parties |
-| `/cadmin setbattledate` | `<party1> <party2> [minutesDelay] [durationMinutes]` | Schedule a battle |
-| `/cadmin setcfg` | `<key> <value>` | Change a war setting live, without a restart |
+| Command | What it does |
+|---|---|
+| `/cadmin world info` | World statistics and flags |
+| `/cadmin world set <flag> on\|off` | Change a flag |
 
-### Live war settings (`/cadmin setcfg`)
+| Flag | Meaning |
+|---|---|
+| `pvpew`, `fireew`, `blastew`, `mobspawnew` | *Everywhere*: allowed in the whole world, whatever the plots say |
+| `pvpfb`, `firefb`, `blastfb`, `mobspawnfb` | *Forbidden*: not allowed anywhere, whatever the plots say |
 
-`setcfg` edits the war-related config at runtime: the value is range-checked, saved to `claims.json` and pushed to every online client, so no restart or reconnect is needed. The same values are editable in the admin war page of the main window (**Ctrl+Shift+U**).
+*Everywhere* wins over *forbidden* when both are on.
 
-Keys cover the whole war system - a few common ones:
+## Wars
 
-| Key | Example | Effect |
-|-----|---------|--------|
-| `score_enabled` | `off` | Turn war score off; only conquest or peace can end a war |
-| `score_to_win` | `150` | Points needed for victory |
-| `pillage_percent` | `10` | Share of the treasury taken on plot capture |
-| `camp_enabled` | `off` | Disable forward war camps |
-| `war_declaration_cost` | `250` | Price of declaring war |
-| `war_require_casus_belli` | `on` | Require a grievance before declaring |
-| `war_nap_enabled` | `off` | Disable non-aggression pacts |
-| `boat_share_with_city` | `off` | Disable shared city boats |
-| `boat_share_with_alliance` | `on` | Allow sharing a boat with the alliance too |
-| `village_enabled` | `on` | Allow villages at all (off by default) |
-| `village_raidable` | `off` | Remove the daily hour in which a village is exposed |
-| `village_decay_hours` | `48` | How long a village survives with an empty granary |
-| `village_anchor_breaks` | `30` | Hits the village pole absorbs during a raid |
+| Command | What it does |
+|---|---|
+| `/cadmin startwar <party1> <party2>` | Start a war between two cities or alliances |
+| `/cadmin setbattledate <party1> <party2> [minutesUntilStart] [durationMinutes]` | Schedule a battle now |
+| `/cadmin endwar <party1> <party2>` | End a war |
+| `/cadmin testwar create [name1] [name2]` | Two throwaway cities next to you, at war — for trying wars out |
+| `/cadmin testwar ranges <party1> <party2> <days> <HH:mm> [minutes]` | Set their battle schedule |
+| `/cadmin testwar remove` | Delete everything `testwar` made |
 
-Both arguments are required; an unknown key is refused with `unknown war config key '<key>'`, and a value outside its allowed range is refused with the range. The admin war page lists every editable key with its current value. Full descriptions are in [War & Conflicts](War-and-Conflicts) and [Shared Boats](Shared-Boats).
+## Live settings (`/cadmin setcfg`)
 
-## Backup System
+```
+/cadmin setcfg <key> <value>
+```
 
-The mod automatically creates backups at configured times (default: 6:00, 12:00, 18:00, 0:00). Files:
-- `backup_daily_claims.db` - Daily automatic backup
-- `backup_hourly_claims.db` - Hourly automatic backup
-- `backup_manually_claims.db` - Manual backup via `/cadmin backup`
+The value is range-checked, saved to `claims.json` and sent to every online player — no restart.
+The same values are on the settings pages of the **Administration** tab. An unknown key or a value out
+of range is refused with the allowed range.
 
-## Tips for Admins
+| Area | Keys |
+|---|---|
+| Capture flags | `flag_capture_seconds`, `flag_reinforcement`, `flag_max_active`, `flag_defender_interrupt`, `flag_defender_radius`, `flag_regress_mult` |
+| Battles | `min_days_between_battles`, `war_battle_warn_minutes`, `war_allowed_battle_days`, `war_schedule_timezone` |
+| War score | `score_enabled`, `score_to_win`, `score_per_capture`, `score_per_kill`, `score_per_hold`, `score_hold_seconds` |
+| Spoils | `pillage_enabled`, `pillage_percent`, `war_plunder_on_kill_enabled`, `war_plunder_on_kill_percent`, `war_bounty_enabled`, `war_bounty_min` |
+| Camps | `camp_enabled`, `camp_max_per_conflict`, `camp_cost`, `camp_min_distance`, `camp_anchor_breaks` |
+| Respawn safe zone | `safezone_enabled`, `safezone_radius`, `safezone_seconds` |
+| Siege | `siege_enabled`, `siege_tick_seconds`, `siege_range`, `siege_cost` |
+| Declaring war | `war_declaration_cost`, `war_redeclare_cooldown_days`, `war_require_casus_belli`, `war_casus_belli_grace_days` |
+| Peace and pacts | `war_peace_terms_enabled`, `war_vassal_tribute`, `war_vassal_duration_days`, `war_nap_enabled`, `war_nap_default_days`, `war_nap_max_days`, `war_nap_break_penalty`, `war_ultimatum_enabled`, `war_ultimatum_expire_hours` |
+| War display | `war_report_enabled`, `war_hud_enabled` |
+| Boats | `boat_share_with_city`, `boat_share_with_alliance` |
+| Villages | `village_enabled`, `village_create_cost`, `village_max_plots`, `village_max_citizens`, `village_min_distance`, `village_upgrade_cost`, `village_upgrade_min_citizens`, `village_supply_hours_per_item`, `village_decay_hours`, `village_raidable`, `village_raid_duration_seconds`, `village_anchor_breaks`, `village_raid_grace_days`, `village_refound_cooldown_hours`, `village_site_cooldown_hours`, `village_abandon_cooldown_hours`, `village_ruin_radius_plots` |
+| Land market | `city_plot_trade_enabled`, `city_plot_trade_gui`, `city_plot_trade_remote_buy`, `city_plot_trade_require_adjacency`, `city_plot_trade_history_shown` |
+| Auctions | `city_plot_auction_enabled`, `auction_min_hours`, `auction_max_hours`, `auction_default_hours`, `auction_min_increment`, `auction_extend_window_seconds` |
+| Bankruptcy | `city_bankruptcy_mode` (`off`, `plots`, `whole_city`), `city_bankruptcy_grace_days`, `city_bankruptcy_start_price_factor` |
+| Respawn | `temple_respawn`, `temple_respawn_choice`, `temple_respawn_choice_gui` |
+| Flag costs | `plot_no_mobspawn_flag_cost`, `plot_no_pvp_flag_cost` |
+| Plot types | `plot_cost_<type>` (daily upkeep), `plot_set_cost_<type>` (one-time price) |
+| Plot groups | `max_plotsgroup_fee`, `plotsgroup_fee_raise_delay_hours` |
+| Sub-plots | `max_subplot_tax`, `subplot_tax_raise_delay_hours`, `subplot_max_boxes`, `subplot_max_per_city`, `subplot_max_owned_per_player`, `subplot_max_volume`, `subplot_min_volume` |
+| Daily cycle | `day_duration_seconds`, `day_start_offset_seconds`, `day_max_missed_cycles` |
 
-- Use `/cadmin nday` to test daily processing without waiting
-- Use `/cadmin city radiusclaim` for quick city expansion
-- Set `VERBOSE_LOGGING` to `true` in config for debugging
-- Use `ROLE_CODES_WITH_ADMIN_RIGHTS` to grant admin access to specific roles
-- The `technical` flag on cities can be used for special administrative/NPC cities
-- Use `bonusclaims` to grant extra plots without changing the level system
+On/off keys take `on`/`off`, `true`/`false` or `yes`/`no`. `war_schedule_timezone` takes a zone id
+with spaces, e.g. `W. Europe Standard Time`.
+
+What each setting does is on the page of its feature: [[War and Conflicts|War-and-Conflicts]],
+[[Villages]], [[Land Market|Land-Market]], [[Sub-Plots]], [[Economy]], [[Shared Boats|Shared-Boats]].
+
+## Settings only in `claims.json`
+
+Change these with the server stopped:
+
+| Key | Default | Meaning |
+|---|---|---|
+| `PLOT_SIZE` | 16 | Plot width in blocks (16 or 32). Never change it on a running world |
+| `NEUTRALITY_ENABLED` | true | Allow neutrality at all |
+| `DELETE_CITIZEN_FROM_CITY_IF_DOESN_PAY_FEE` | false | Remove citizens who cannot pay |
+| `DELETE_CITY_IF_DOESN_PAY_FEE` | false | Delete cities whose debt passes the maximum |
+| `DISABLED_PLOT_TYPES` | `[]` | Plot types players may not set |
+| `CROPS_ONLY_ON_FARM_PLOTS` | false | Crops grow only on farm plots |
+| `FRUIT_ONLY_ON_ORCHARD_PLOTS` | false | Fruit trees bear fruit only on orchard plots |
+| `MIN_DISTANCE_FROM_OTHER_CITY_NEW_CITY` | 3 | Plots between a new city and the nearest one |
+| `MAX_PLOTS_GROUP_PER_CITY` | 5 | Plot groups per city |
+| `VERBOSE_LOGGING` | true | More detail in the server log |
+
+## Tips
+
+- `/cadmin nday` tests the daily charge without waiting a day.
+- `/cadmin city radiusclaim` lays out a spawn town quickly; mark it `technical` so it pays nothing.
+- `bonusclaims` grants extra land without touching the level table.
+- Before updating the mod, make a backup — see [[Installation]].
+
+## See also
+- [[Installation]]
+- [[Backups]]
+- [[Troubleshooting]]
+- [[Commands]]
