@@ -4,7 +4,7 @@ Money in C&N Claims: who has an account, what everything costs, the daily charge
 
 ## Money comes from C&N Economy
 
-The mod uses [CAN Economy](https://mods.vintagestory.at/caneconomy) for money. Without it the mod
+The mod uses [C&N Economy](https://mods.vintagestory.at/caneconomy) for money. Without it the mod
 still runs, but every cost is free, nothing is charged daily, and the land market is off.
 
 C&N Economy has two modes, and the mod follows whichever is selected:
