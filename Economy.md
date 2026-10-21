@@ -1,133 +1,140 @@
 # Economy
 
-C&N Claims includes a comprehensive economic system with city treasuries, daily maintenance, fees, and integration with economy mods.
+Money in C&N Claims: who has an account, what everything costs, the daily charge, and debt.
 
-## Currency
+## Money comes from C&N Economy
 
-The mod integrates with external economy mods via the `SELECTED_ECONOMY_HANDLER` configuration option. Currency values are mapped through `COINS_VALUES_TO_CODE` and `ID_TO_COINS_VALUES` settings.
+The mod uses [CAN Economy](https://mods.vintagestory.at/caneconomy) for money. Without it the mod
+still runs, but every cost is free, nothing is charged daily, and the land market is off.
 
-## City Treasury
+C&N Economy has two modes, and the mod follows whichever is selected:
 
-Each city has its own bank account (prefixed with `#city_`). The treasury is used for:
-- Paying daily maintenance
-- Purchasing plots, outposts, and extra plots
-- Summon costs
-- City renaming
+| Mode | How money is held | Putting money in a treasury |
+|---|---|---|
+| **Virtual** | Numbers on accounts | `/city deposit` with coins in your hand |
+| **Real** | Coins in bank chests | Put coins into the city's bank chest |
 
-### City Banks
-City banks are created by placing a chest with a sign:
-- Only the mayor can create city banks
-- The sign text must match the city name
-- Banks can be relocated (the old one is destroyed)
+In real-money mode the mayor makes a city bank by placing a chest with a sign that carries the city's
+name. Placing a new one moves the bank.
 
-## Alliance Treasury
+## Treasuries
 
-Alliances also have their own accounts (prefixed with `#alliance_`), used for alliance maintenance and fees.
+Every city and every alliance has its own account.
 
-## Cost Reference
+| Command | What it does |
+|---|---|
+| `/city balance` / `/alliance balance` | Show the money |
+| `/city deposit` / `/alliance deposit` | Put the coins in your hand in (virtual mode) |
+| `/city withdraw <amount>` / `/alliance withdraw <amount>` | Take money out (`CITY_WITHDRAW_MONEY` / `ALLIANCE_WITHDRAW_MONEY`) |
 
-### One-Time Costs
+**A city in debt pays it off first.** Coins deposited into a city with debt go to the debt; only the
+rest stays in the treasury. The chat line says how much went where.
 
-| Action | Cost |
-|--------|------|
-| Create a city | 150 |
-| Rename a city | 20 |
-| Create an alliance | 300 |
-| Rename an alliance | 50 |
-| Buy extra plot | 30 |
-| Buy outpost | 150 |
-| Use summon | 5 |
+## One-time costs
 
-### Daily Plot Maintenance
+| Action | Default | Setting |
+|---|---|---|
+| Found a city | 25 | `NEW_CITY_COST` |
+| Rename a city | 20 | `CITY_NAME_CHANGE_COST` |
+| Claim a plot for the city | 5 | `PLOT_CLAIM_PRICE` |
+| Buy an extra plot | 30 | `EXTRA_PLOT_COST` |
+| Claim an outpost | 150 | `OUTPOST_PLOT_COST` |
+| Found an alliance | 300 | `NEW_ALLIANCE_COST` |
+| Rename an alliance | 50 | `ALLIANCE_RENAME_COST` |
+| Use a summon point | 5 | `SUMMON_PAYMENT` |
+| Change a plot's type | by type, below | `PLOT_TYPE_SET_COSTS` |
 
-| Plot Type | Daily Cost |
-|-----------|-----------|
-| Default | 1 |
-| Main City | 3 |
-| Tournament | 3 |
-| Prison | 3 |
-| Camp | 4 |
-| Temple | 5 |
-| Farm | 6 |
-| Summon | 7 |
-| Embassy | 8 |
-| Tavern | 9 |
+`/citizen prices` and the **Prices** tab show the values your server uses.
 
-### Daily City Costs
+## Daily costs
 
-| Cost | Default |
-|------|---------|
-| Base care | 2 |
-| No-PvP plot surcharge | 3 per plot |
-| Max city fee | 50 |
+Once per mod day each city pays for its land and its choices:
 
-### Daily Alliance Costs
+| What | Daily | Setting |
+|---|---|---|
+| Base care of a city | 2 | `CITY_BASE_CARE` |
+| Each plot, by type | see below | `*_PLOT_COST` |
+| Each plot with no hostile mobs | 3 | `PLOT_NO_MOBSPAWN_FLAG_COST` |
+| Each plot with PvP off | 3, only if `ADDITIONAL_COST_OF_NO_PVP_PLOT` is on | `PLOT_NO_PVP_FLAG_COST` |
+| Neutrality of a city / of an alliance | 25 / 50 | `NEUTRAL_CITY_PAYMENT` / `NEUTRAL_ALLANCE_PAYMENT` |
+| Alliance base care | 50 | `ALLIANCE_BASE_CARE` |
 
-| Cost | Default |
-|------|---------|
-| Base care | 50 |
-| Level-based payment | Varies |
-| Max alliance fee | 50 |
+### Plot types
 
-## Fees
+| Type | Set once | Daily |
+|---|---|---|
+| Default | 0 | 1 |
+| Prison | 3 | 3 |
+| Temple | 5 | 5 |
+| Farm | 6 | 6 |
+| Orchard | 6 | 6 |
+| Summon | 7 | 7 |
+| Embassy | 8 | 8 |
+| Tavern | 9 | 9 |
+| War camp | `camp_cost` | 4 |
+| Tournament | — | 3 |
+| Main city plot (older cities) | — | 3 |
 
-### City Fees
-Mayors can set a daily fee for citizens:
-```
-/city set fee <amount>
-```
-Max fee: **50** coins. Citizens who cannot pay may be removed from the city (configurable).
+Changing a type is confirmed with `/agree`. Both columns can be changed live:
+`/cadmin setcfg plot_set_cost_<type> <value>` and `plot_cost_<type> <value>`.
 
-### Plot Fees
-Plot owners can set individual fees:
-```
-/plot set fee <amount>
-```
+## What players pay
 
-### Plots Group Fees
-A plots group charges each of its members a daily fee, paid into the city treasury. The mayor pays
-nothing.
-```
-/c pg set fee <group> <amount>
-```
-Max fee: **50** coins (`MAX_PLOTSGROUP_FEE`).
+| Charge | Who pays whom | Set with |
+|---|---|---|
+| City fee | Every citizen pays the city, at most 50 | `/city set fee <amount>` |
+| Plot tax | A plot's owner pays the city | `/plot set fee <amount>` |
+| Plot group fee | Every member pays the city, at most 50 | `/city pg set fee <group> <amount>` |
+| Sub-plot tax | A sub-plot's owner pays the city, at most 50 | `/subplot tax <amount>` |
+| Alliance fee | Every member city pays the alliance, at most 50 | `/alliance set fee <amount>` |
 
-A group holds land other people build on, so a raise is never applied outright — it is **announced**:
+The mayor pays no group fee and no sub-plot tax.
 
-1. Everyone keeps paying the old rate for `PLOTSGROUP_FEE_RAISE_DELAY_HOURS` (24 hours by default;
-   `0` lets raises apply at once).
-2. Members who want to stay accept it with `/c pg acceptfee <group>`, or with the button on the
-   group's page in the player window.
-3. When the wait is over, whoever accepted moves to the new fee and **the rest leave the group**.
+**Raises wait for consent.** A higher group fee or sub-plot tax is announced and applies only after
+24 hours, and only to those who accepted it. A member who does not accept leaves the group; an owner
+who does not accept gets a refund and loses the sub-plot. See [[Plot Groups|Plot-Groups]] and
+[[Sub-Plots]].
 
-Nobody is ever charged a rate they did not accept, including a member who was offline throughout.
-Lowering the fee costs nobody anything and takes effect immediately.
+**Who cannot pay** loses what they hold: a citizen loses their plots, a sub-plot owner their
+sub-plot. With `DELETE_CITIZEN_FROM_CITY_IF_DOESN_PAY_FEE` on (off by default), a citizen is removed
+from the city instead. See [[Cities|Cities#citizens-who-cannot-pay]].
 
-### Alliance Fees
-Alliance leaders can charge member cities:
-```
-/alliance set fee <amount>
-```
+## The daily cycle
 
-## Land Market
+| Setting | Default | Meaning |
+|---|---|---|
+| `MOD_DAY_DURATION_IN_SECONDS` | 86400 | Length of a mod day, in real seconds |
+| `HOUR_NEW_DAY_START` | 43200 | When the day starts, in seconds from midnight (12:00) |
+| `DAY_MAX_MISSED_CYCLES_TO_PROCESS` | 1 | Days missed while the server was off that are charged on start |
 
-Cities can sell plots to one another, at a fixed price or through timed bidding, and a bankrupt city
-can be sold off instead of being demolished. All of it is off by default. See
-[Land Market](Land-Market).
+`/citizen nextdaytimer` shows the time to the next charge. Because missed days are charged on start,
+a restart right after a missed day runs the charge at once.
 
-## Debt System
+## Debt
 
-- Cities accumulate debt when they can't pay maintenance
-- Max city debt: **1000** coins (`CITY_MAX_DEBT`)
-- When max debt is reached:
-  - Citizens may be removed if `DELETE_CITIZEN_FROM_CITY_IF_DOESN_PAY_FEE` is true
-  - City may be deleted if `DELETE_CITY_IF_DOESN_PAY_FEE` is true (disabled by default)
-  - With `CITY_BANKRUPTCY_MODE` set, its land goes to auction first — see
-    [Land Market](Land-Market#bankruptcy)
+A city that cannot pay its daily costs pays what it has, and the rest becomes **debt**. Tomorrow's
+charge includes the debt.
 
-## Permissions
+| Setting | Default | Meaning |
+|---|---|---|
+| `CITY_MAX_DEBT` | 1000 | Debt at which the city fails |
+| `DELETE_CITY_IF_DOESN_PAY_FEE` | false | Delete a city whose debt passes the maximum |
+| `CITY_BANKRUPTCY_MODE` | `off` | `plots` or `whole_city`: sell its land at auction first — see [[Land Market\|Land-Market#bankruptcy]] |
 
-Economy-related city permissions:
-- `CITY_SEE_BALANCE` - View city treasury balance
-- `CITY_WITHDRAW_MONEY` - Withdraw from city treasury
-- `ALLIANCE_WITHDRAW_MONEY` - Withdraw from alliance treasury (leader only)
+Debt is paid off by the daily charge, or at once by `/city deposit`.
+
+## Refunds
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `PLOT_UNCLAIM_REFUND_PERCENT` | 0 | Share of the price returned when a plot is given back (0–100) |
+| `PLOT_UNCLAIM_REFUND_MIN_AGE_SECONDS` | 300 | How long it must have been held first |
+
+A captured plot refunds nothing. A dissolved sub-plot refunds its owner what they paid, as far as the
+treasury allows.
+
+## See also
+- [[Cities]]
+- [[Plots]]
+- [[Land Market|Land-Market]]
+- [[Admin Guide|Admin-Guide]]
