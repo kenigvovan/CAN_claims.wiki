@@ -1,7 +1,7 @@
 # Commands
 
 Every player command on one page. `<x>` is required, `[x]` is optional. Admin commands are on
-[[Admin Guide|Admin-Guide]].
+[[Admin Guide|Admin‐Guide]].
 
 Commands that start with a **dot** (`.claimsborders`) are client commands: they only change what you
 see.
@@ -275,6 +275,6 @@ See [[Alliances]].
 See [[GUI]].
 
 ## See also
-- [[Admin Guide|Admin-Guide]]
+- [[Admin Guide|Admin‐Guide]]
 - [[GUI]]
 - [[Getting Started|Getting-Started]]
