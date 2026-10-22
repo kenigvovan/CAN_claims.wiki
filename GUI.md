@@ -24,7 +24,7 @@ The top row holds icon buttons; hover any icon for its name.
 | **Player** | Your own info: friends, titles, next payment, respawn temple, display switches, all cities and alliances |
 | **Prices** | Every current cost: plot types, flags, ransoms, fees |
 | **Current plot** | The plot at your position: owner, price, type, flags and rights, with its actions below |
-| **Sub-plots** | Your city's sub-plots and a page for each — see [[Sub-Plots]] |
+| **Sub-plots** | Your city's sub-plots and a page for each — see [[Sub‐Plots]] |
 | **Prison** | Criminals and prison cells |
 | **Summon points** | List, use, add, remove |
 | **Plots groups** | Your plot groups and invitations |
@@ -39,7 +39,7 @@ The top row holds icon buttons; hover any icon for its name.
 | City log | City | Everything that happened in the city |
 | City map | City | The city's plots by type, with sub-plot outlines; hover a plot for its names |
 | Plot colour | City | The city's colour on the map and the border grid |
-| Coat of arms | City / Alliance | The heraldry editor — see [[Heraldry]] |
+| Coat of arms | City / Alliance | The heraldry editor — see [[Heraldy]] |
 | Cities list | Player | Every city in the world, sortable, with arms and a join button |
 | Alliance list / info | Player, City | Every alliance; your alliance's cities, treasury, prefix and arms |
 | Conflicts / Conflict info | City or Alliance | Running wars, score, battle schedule and parties |
@@ -109,6 +109,6 @@ CITY_AREA_VISIBILITY_STATE = ALL | WITHOUT_BORDER | WITHOUT_INNER
 | `CHAT_WINDOW_NAME` | `"claims"` | Name of that chat tab |
 
 ## See also
-- [[Getting Started|Getting-Started]]
+- [[Getting Started|Getting‐Started]]
 - [[Commands]]
-- [[Sub-Plots]]
+- [[Sub‐Plots]]
