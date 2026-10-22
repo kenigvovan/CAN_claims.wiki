@@ -92,8 +92,8 @@ The mayor pays no group fee and no sub-plot tax.
 
 **Raises wait for consent.** A higher group fee or sub-plot tax is announced and applies only after
 24 hours, and only to those who accepted it. A member who does not accept leaves the group; an owner
-who does not accept gets a refund and loses the sub-plot. See [[Plot Groups|Plot-Groups]] and
-[[Sub-Plots]].
+who does not accept gets a refund and loses the sub-plot. See [[Plot Groups|Plot‐Groups]] and
+[[Sub‐Plots]].
 
 **Who cannot pay** loses what they hold: a citizen loses their plots, a sub-plot owner their
 sub-plot. With `DELETE_CITIZEN_FROM_CITY_IF_DOESN_PAY_FEE` on (off by default), a citizen is removed
@@ -136,5 +136,5 @@ treasury allows.
 ## See also
 - [[Cities]]
 - [[Plots]]
-- [[Land Market|Land-Market]]
-- [[Admin Guide|Admin-Guide]]
+- [[Land Market|Land‐Market]]
+- [[Admin Guide|Admin‐Guide]]
