@@ -11,7 +11,7 @@
 - [[Permissions and Ranks|Permissions‐and‐Ranks]]
 - [[Economy]]
 - [[Land Market|Land-Market]]
-- [[Shared Boats|Shared‐Boats]]
+- [[Shared Boats|Shared-City-Boats]]
 - [[Commands]]
 
 **War and diplomacy**
