@@ -136,5 +136,5 @@ treasury allows.
 ## See also
 - [[Cities]]
 - [[Plots]]
-- [[Land Market|Land‐Market]]
+- [[Land Market|Land-Market]]
 - [[Admin Guide|Admin‐Guide]]
