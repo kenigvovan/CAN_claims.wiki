@@ -1,22 +1,24 @@
 # Permissions & Ranks
 
-CAN Claims has a detailed permission system for controlling what players can do within cities and on plots.
+This page covers who may do what: access groups on plots, city roles, custom ranks, and the full list of permissions.
 
 ## Plot Access Permissions
 
-Every plot has three access groups, each with three permission types:
+Every plot has four access groups, each with three permission types.
 
 ### Groups
 | Group | Who |
-|-------|-----|
+|---|---|
 | **Citizen** | Members of the city that owns the plot |
 | **Stranger** | Players not in the city |
 | **Ally** | Players from allied cities (through alliance) |
-| **Comrade** | Players marked as friends |
+| **Friend** | Players the plot owner marked as friends |
+
+The friend group is `friend` in commands.
 
 ### Permission Types
 | Permission | Description |
-|------------|-------------|
+|---|---|
 | **Use** | Interact with containers, doors, mechanisms |
 | **Build** | Place and break blocks |
 | **Attack** | Attack animals on the plot |
@@ -45,11 +47,6 @@ Every plot has three access groups, each with three permission types:
 **Leader** (alliance leader - mayor of capital city):
 - All alliance-specific permissions
 
-> **Upgrading a server:** the built-in groups are stored per world, and an update only adds whole
-> groups that are missing — a permission added to `MAYOR` by a new version does not appear in a
-> `MAYOR` group that already exists. After an update that introduces new permissions, grant them
-> explicitly (`/city rank addperm`) or let an admin refresh the group.
-
 ### Custom Ranks
 
 Cities can create custom ranks with selected permissions:
@@ -70,7 +67,7 @@ Cities can create custom ranks with selected permissions:
 These permissions control what a player can do to plots in general and to their own plots. Most are granted automatically to citizens of the owning city.
 
 | Permission | Description |
-|------------|-------------|
+|---|---|
 | `PLOT_CLAIM` | Claim a personal plot |
 | `PLOT_UNCLAIM` | Unclaim a personal plot |
 | `PLOT_SET_FS` | Mark a plot for sale |
@@ -83,18 +80,19 @@ These permissions control what a player can do to plots in general and to their 
 | `PLOT_SET_PVP` | Toggle plot PvP |
 | `PLOT_SET_FIRE` | Toggle plot fire spread |
 | `PLOT_SET_BLAST` | Toggle plot explosion damage |
+| `PLOT_SET_MOBSPAWN` | Toggle the no-hostile-mob flag on a plot |
 | `PLOT_SET_PLOT_ACCESS_PERMISSIONS` | Set a plot's access permissions |
-| `PLOT_INNER_PLOT` | Manage inner claims (tavern sub-areas) |
+| `PLOT_INNER_PLOT` | No longer used. Tavern rooms became [[Sub-Plots]] |
 
 ### Player Info
 
 | Permission | Description |
-|------------|-------------|
+|---|---|
 | `PLAYER_INFO_OTHER` | View other players' info via `/citizen info` |
 
 ### City Management
 | Permission | Description |
-|------------|-------------|
+|---|---|
 | `CITY_CLAIM_PLOT` | Claim plots for the city |
 | `CITY_UNCLAIM_PLOT` | Unclaim city plots |
 | `CITY_BUY_EXTRA_PLOT` | Purchase extra plots |
@@ -106,13 +104,16 @@ These permissions control what a player can do to plots in general and to their 
 
 ### City Settings
 | Permission | Description |
-|------------|-------------|
+|---|---|
 | `CITY_SET_ALL` | Full settings access |
 | `CITY_SET_NAME` | Rename the city |
 | `CITY_SET_OPEN_STATE` | Toggle open/closed |
 | `CITY_SET_PVP` | Toggle city PvP |
 | `CITY_SET_FIRE` | Toggle fire spread |
 | `CITY_SET_BLAST` | Toggle explosion damage |
+| `CITY_SET_MOBSPAWN` | City default of the no-hostile-mob flag for new plots |
+| `CITY_SET_NEUTRAL` | Declare the city neutral |
+| `CITY_SET_EMBLEM` | Set the city coat of arms |
 | `CITY_SET_GLOBAL_FEE` | Set citizen fees |
 | `CITY_SET_DAILY_MSG` | Set daily message |
 | `CITY_SET_PLOT_ACCESS_PERMISSIONS` | Set plot permissions |
@@ -123,14 +124,14 @@ These permissions control what a player can do to plots in general and to their 
 
 ### City Information
 | Permission | Description |
-|------------|-------------|
+|---|---|
 | `CITY_INFO` | View detailed city info |
 | `CITY_HERE` | View city at current location |
 | `CITY_SEE_BALANCE` | View city treasury |
 
 ### Rank Management
 | Permission | Description |
-|------------|-------------|
+|---|---|
 | `CITY_CREATE_CITY_RANK` | Create custom ranks |
 | `CITY_DELETE_CITY_RANK` | Delete custom ranks |
 | `CITY_SEE_CITY_RANKS` | View rank list |
@@ -142,7 +143,7 @@ These permissions control what a player can do to plots in general and to their 
 
 ### Prison & Criminal
 | Permission | Description |
-|------------|-------------|
+|---|---|
 | `CITY_PRISON_ALL` | Full prison management |
 | `CITY_CRIMINAL_ALL` | Full criminal management |
 | `CITY_ADD_CRIMINAL` | Mark criminals |
@@ -153,7 +154,7 @@ These permissions control what a player can do to plots in general and to their 
 
 ### Plot Groups
 | Permission | Description |
-|------------|-------------|
+|---|---|
 | `CITY_PLOTSGROUP_CREATE` | Create plot groups |
 | `CITY_PLOTSGROUP_REMOVE` | Delete plot groups |
 | `CITY_PLOTSGROUP_ADD_PLAYER` | Add players to groups |
@@ -165,26 +166,34 @@ These permissions control what a player can do to plots in general and to their 
 | `CITY_PLOTSGROUP_SET_PVP` | Set group PvP |
 | `CITY_PLOTSGROUP_SET_FIRE` | Set group fire spread |
 | `CITY_PLOTSGROUP_SET_BLAST` | Set group blast |
+| `CITY_PLOTSGROUP_SET_MOBSPAWN` | Set the group's no-hostile-mob flag |
 | `CITY_PLOTSGROUP_SET_FEE` | Set the daily fee the group's members pay |
 
-Accepting an announced fee raise needs no permission — it is every member's own decision.
+Accepting an announced fee raise needs no permission. It is every member's own decision.
+
+### Sub-Plots
+| Permission | Description |
+|---|---|
+| `CITY_SUBPLOT_MANAGE` | Create, reshape, hand out, price and remove sub-plots |
+
+See [[Sub-Plots]].
 
 ### Land Market
 | Permission | Description |
-|------------|-------------|
+|---|---|
 | `CITY_SELL_PLOT_TO_CITY` | Offer the city's plots to other cities, and withdraw the offers |
 | `CITY_BUY_PLOT_FROM_CITY` | Buy plots from other cities and place bids |
 
-See [Land Market](Land-Market).
+See [[Land Market|Land-Market]].
 
 ### Finance
 | Permission | Description |
-|------------|-------------|
+|---|---|
 | `CITY_WITHDRAW_MONEY` | Withdraw from city treasury |
 
 ### Alliance Permissions (Leader only)
 | Permission | Description |
-|------------|-------------|
+|---|---|
 | `ALLIANCE_DECLARE_CONFLICT` | Declare conflicts |
 | `ALLIANCE_REVOKE_CONFLICT` | Revoke conflict declarations |
 | `ALLIANCE_ACCEPT_CONFLICT` | Accept conflicts |
@@ -197,3 +206,10 @@ See [Land Market](Land-Market).
 | `ALLIANCE_REVOKE_UNION` | Revoke unions |
 | `ALLIANCE_ACCEPT_UNION` | Accept unions |
 | `ALLIANCE_DENY_UNION` | Deny unions |
+| `ALLIANCE_SET_EMBLEM` | Set the alliance coat of arms |
+
+## See also
+- [[Cities]]
+- [[Plots]]
+- [[Plot Groups|Plot-Groups]]
+- [[Alliances]]
