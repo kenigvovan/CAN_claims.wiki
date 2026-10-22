@@ -50,4 +50,3 @@ What an update does on its own:
 ## See also
 - [[Admin Guide|Admin-Guide]]
 - [[Backups]]
-- [[Troubleshooting]]
