@@ -8,7 +8,7 @@ Found a city and set up your first plots in a few minutes.
 2. For money, also install [C&N Economy](https://mods.vintagestory.at/caneconomy). Without it the mod
    still runs, but every cost is free and the land market is switched off.
 3. Start the server once. It writes its settings to `ModConfig/claims.json`; see the
-   [[Admin Guide|Admin-Guide]] for the ones worth changing. More in [[Installation]].
+   [[Admin Guide|Admin‐Guide]] for the ones worth changing. More in [[Installation]].
 
 ## Founding a city
 
@@ -68,7 +68,7 @@ Groups: `citizen`, `stranger`, `ally`, `friend`. Example — let allies open con
 
 To give a citizen their own plot, put it up for sale with `/plot fs <price>`; they buy it with
 `/plot claim` and `/agree`. To give someone a flat or a shop inside a plot, make a
-[[sub-plot|Sub-Plots]].
+[[sub-plot|Sub‐Plots]].
 
 ## Seeing your borders
 
@@ -104,5 +104,5 @@ points and plot groups. Press **K** for the plot you are standing on. See [[GUI]
 ## See also
 - [[Cities]] — levels, settings, neutrality, respawning
 - [[Plots]] — plot types and flags
-- [[Sub-Plots]] — flats and shops
+- [[Sub‐Plots]] — flats and shops
 - [[Commands]] — the full reference
