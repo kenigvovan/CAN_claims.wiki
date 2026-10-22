@@ -70,7 +70,7 @@ an empty hand. See [[Cities|Cities#respawning]].
 | `/plot set nomobspawn on\|off` | Hostile mobs do not spawn here | 3 per plot (`PLOT_NO_MOBSPAWN_FLAG_COST`) |
 
 A newly claimed plot takes the city's defaults (`/city set pvp|fire|blast|nomobspawn`). A plot in a
-[[plot group|Plot-Groups]] follows the group's flags. The server can
+[[plot group|Plot‐Groups]] follows the group's flags. The server can
 override everything with world flags (`/cadmin world set ...`).
 
 ## Access rights
@@ -82,7 +82,7 @@ Who may **use** (doors, chests, mechanisms), **build** (place and break blocks) 
 /plot set permissions <group> <use|build|attack> on|off     (alias: p)
 ```
 
-Groups: `citizen`, `stranger`, `ally`, `friend`. Details: [[Permissions and Ranks|Permissions-and-Ranks]].
+Groups: `citizen`, `stranger`, `ally`, `friend`. Details: [[Permissions and Ranks|Permissions‐and‐Ranks]].
 
 Inside a sub-plot, the sub-plot's own rights apply instead of the plot's.
 
@@ -107,6 +107,6 @@ See [[GUI]] for all of them.
 
 ## See also
 - [[Sub‐Plots]]
-- [[Plot Groups|Plot-Groups]]
+- [[Plot Groups|Plot‐Groups]]
 - [[Cities]]
 - [[Economy]]
