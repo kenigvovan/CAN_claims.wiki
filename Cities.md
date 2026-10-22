@@ -81,7 +81,7 @@ they were away.
 | `/city set color <name>` / `colorint <int>` | The city's colour on the map and on the border grid |
 | `/city set invmsg [text]` | Message sent with every invitation |
 | `/city set title <player> <title>` | A citizen's title in chat |
-| `/city set emblem [layers]` | The coat of arms — see [[Heraldry]] |
+| `/city set emblem [layers]` | The coat of arms — see [[Heraldy]] |
 | `/city set permissions <group> <use\|build\|attack> on\|off` | Default rights on the city's plots |
 | `/city set respawn nearest\|home\|camp` | Your own choice of respawn point |
 | `/city set neutral on\|off` | Neutrality, see below |
@@ -141,6 +141,6 @@ players.
 
 ## See also
 - [[Plots]]
-- [[Permissions and Ranks|Permissions-and-Ranks]]
+- [[Permissions and Ranks|Permissions‐and‐Ranks]]
 - [[Economy]]
 - [[Alliances]]
