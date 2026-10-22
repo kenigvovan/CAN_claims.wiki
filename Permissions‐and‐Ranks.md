@@ -82,7 +82,7 @@ These permissions control what a player can do to plots in general and to their 
 | `PLOT_SET_BLAST` | Toggle plot explosion damage |
 | `PLOT_SET_MOBSPAWN` | Toggle the no-hostile-mob flag on a plot |
 | `PLOT_SET_PLOT_ACCESS_PERMISSIONS` | Set a plot's access permissions |
-| `PLOT_INNER_PLOT` | No longer used. Tavern rooms became [[Sub-Plots]] |
+| `PLOT_INNER_PLOT` | No longer used. Tavern rooms became [[Sub‐Plots]] |
 
 ### Player Info
 
@@ -176,7 +176,7 @@ Accepting an announced fee raise needs no permission. It is every member's own d
 |---|---|
 | `CITY_SUBPLOT_MANAGE` | Create, reshape, hand out, price and remove sub-plots |
 
-See [[Sub-Plots]].
+See [[Sub‐Plots]].
 
 ### Land Market
 | Permission | Description |
@@ -211,5 +211,5 @@ See [[Land Market|Land-Market]].
 ## See also
 - [[Cities]]
 - [[Plots]]
-- [[Plot Groups|Plot-Groups]]
+- [[Plot Groups|Plot‐Groups]]
 - [[Alliances]]
