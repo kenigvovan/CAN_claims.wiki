@@ -1,49 +1,42 @@
 # C&N Claims
 
-**C&N Claims** is a comprehensive land claiming, city management, and diplomacy mod for [Vintage Story](https://www.vintagestory.at/). It adds a full-featured territorial governance system with cities, alliances, warfare, economy, and more.
+**C&N Claims** is a server mod for Vintage Story. Players found cities or villages, claim land around
+them plot by plot, and cut that land into flats and shops. Cities form alliances, trade land and
+fight scheduled wars over territory.
 
-## Key Features
+The mod also includes:
+- access rights for citizens, strangers, allies and friends;
+- city ranks with over 80 permissions;
+- plot groups with members and a membership fee;
+- sub-plots: 3D spaces for sale or rent inside city land;
+- temples for respawning, summon points and a prison;
+- treasuries, daily upkeep, taxes and debt;
+- alliances, unions, neutrality, non-aggression pacts and ultimatums;
+- wars with capture flags, war score, camps, spoils and peace terms;
+- a coat of arms for every city and alliance;
+- a management window, a world map layer, a city banner, a border grid and plot markers.
 
-- **Cities** - Create and manage cities with citizens, ranks, permissions, and territory
-- **Villages** - A cheap starter settlement that lives on supplies instead of money, and is exposed one hour a day
-- **Land Claims** - Claim plots (16x16 or 32x32) to protect builds from griefing
-- **Alliances & Diplomacy** - Alliances, union pacts, non-aggression pacts, ultimatums, casus belli
-- **War & Conflicts** - Declare wars, schedule battles, capture territory with flags, win on points
-- **Spoils of War** - War camps, treasury pillage, plunder on kill, and bounties on players
-- **Peace Terms** - End a war with reparations, the cession of a plot, or vassalage and tribute
-- **Heraldry** - Design a coat of arms for your city or alliance and fly it on your war flags
-- **Economy** - City treasuries, daily maintenance costs, plot fees, and trade integration
-- **Land Market** - Sell plots between cities at a fixed price or by auction, and auction off bankrupt cities
-- **Prison System** - Imprison enemy players with ransom mechanics
-- **Permissions** - Fine-grained access control for plots, cities, and groups
-- **Chat Channels** - City, local, and global chat with colored prefixes
-- **Summon/Teleportation** - Set up teleport points within your city
-- **Plot Groups** - Organize plots into groups with shared permissions
-- **Shared Boats** - Let the whole city use a tagged boat instead of a single owner
+## Where to start
 
-## Getting Started
+| I'm a player | I'm a server admin |
+|---|---|
+| [[Getting Started\|Getting-Started]] — your own city in a few minutes | [[Installation]] — what to install, which files appear |
+| [[GUI]] — the window and what the mod draws in the world | [[Admin Guide\|Admin-Guide]] — `/cadmin` and live settings |
+| [[Commands]] — every command on one page | [[Troubleshooting]] — common problems and fixes |
 
-1. [Installation](Installation)
-2. [Your First City](Getting-Started)
-3. [Commands Reference](Commands)
+## Compatibility
 
-## Wiki Pages
+- **Game version:** Vintage Story 1.22.
+- **Install on both server and client.** The client draws the window, the map layer, the banner, the
+  border grid and the markers.
+- **C&N Economy is optional.** Without it everything is free and the land market is off. See
+  [[Economy]].
+- **Boat Tags is optional,** needed only for [[Shared Boats|Shared-Boats]].
 
-| Page | Description |
-|------|-------------|
-| [Getting Started](Getting-Started) | How to create your first city and claim land |
-| [Cities](Cities) | City creation, leveling, management, and settings |
-| [Villages](Villages) | The starter settlement: supplies, the daily raid window, growing into a city |
-| [Plots](Plots) | Plot types, claiming, permissions, and ownership |
-| [Alliances](Alliances) | Forming alliances, diplomacy, and unions |
-| [War & Conflicts](War-and-Conflicts) | Warfare, battle flags, war score, camps, peace terms and diplomacy |
-| [Heraldry](Heraldry) | Designing a coat of arms and where it is shown |
-| [Shared Boats](Shared-Boats) | Sharing a tagged boat with your city or alliance |
-| [Prison System](Prison-System) | Imprisoning players and ransom mechanics |
-| [Economy](Economy) | Costs, fees, banks, and financial management |
-| [Land Market](Land-Market) | Selling plots between cities, auctions, and bankruptcy |
-| [Permissions & Ranks](Permissions-and-Ranks) | Role system, custom ranks, and access control |
-| [GUI](GUI) | Hotkeys, Pretty GUI tabs, Plot Info HUD, and world map |
-| [Commands](Commands) | Full list of all player and admin commands |
-| [Configuration](Configuration) | Server configuration options and defaults |
-| [Admin Guide](Admin-Guide) | Server administration commands and tools |
+## Credits
+
+- Some icons from [game-icons.net](https://game-icons.net/) (CC BY 3.0).
+- Flag block and shape by Lastelle ([Bulwark](https://mods.vintagestory.at/bulwark)).
+- Coat of arms pattern textures from
+  [HeraldryBanners](https://github.com/Craluminum2413/HeraldryBanners) by Craluminum2413 (MIT).
+- See `THIRD_PARTY_NOTICES.md` for the details.
