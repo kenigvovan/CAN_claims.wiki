@@ -1,111 +1,108 @@
 # Getting Started
 
-This guide walks you through your first steps with CAN Claims.
+Found a city and set up your first plots in a few minutes.
 
-## Creating Your First City
+## Installing
 
-1. Find a location where you want to establish your city
-2. Make sure you have enough money (default: **150** coins)
-3. Run the command:
+1. Put the C&N Claims zip into the `Mods` folder of the server **and** of every player.
+2. For money, also install [C&N Economy](https://mods.vintagestory.at/caneconomy). Without it the mod
+   still runs, but every cost is free and the land market is switched off.
+3. Start the server once. It writes its settings to `ModConfig/claims.json`; see the
+   [[Admin Guide|Admin-Guide]] for the ones worth changing. More in [[Installation]].
+
+## Founding a city
+
+1. Find the spot. A city must be at least **3 plots** away from any other city.
+2. Have **25** coins (`NEW_CITY_COST`).
+3. Run:
    ```
    /city create <cityName>
    ```
-4. The plot (16x16 block chunk) you are standing on becomes your **Main City Plot**
+4. The plot you stand on becomes the city's first plot, and you become its mayor.
 
-> **Note:** Your city must be at least 3 plots away from any other city (configurable by server admin).
+### No money for a city?
 
-## No money for a city?
-
-If the server has villages enabled, you can start with one instead:
+If the server has villages enabled, start with one instead:
 
 ```
 /village create <name>
 ```
 
-A [village](Villages) is free, keeps up to 4 plots and 8 people, and lives on the food and firewood
+A [[village|Villages]] is free, keeps up to 4 plots and 8 people, and lives on the food and firewood
 you put in its granary rather than on a treasury. The price is one hour of vulnerability every day,
-starting a week after you found it — and it can grow into a full city later with `/village upgrade`.
+starting a week after you found it. It can grow into a full city later with `/village upgrade`.
 
-## Claiming More Land
+## Claiming more land
 
-Once your city is created, you can expand by claiming adjacent plots:
+Stand on a plot next to your city and run:
 
 ```
 /city claim
 ```
 
-Stand on the plot you want to claim. The number of plots you can claim depends on your [city level](Cities#city-levels), which grows as more citizens join.
+How much land you may hold depends on the number of citizens — see
+[[city levels|Cities#city-levels]].
 
-## Inviting Players
-
-To grow your city, invite other players:
+## Inviting players
 
 ```
 /city invite <playerName>
 ```
 
-The invited player can accept with:
+The invited player answers with `/accept <cityName>` or `/deny <cityName>`. Invitations last two
+hours and survive a server restart. To let anyone join without an invitation: `/city set open on`,
+then they use `/city join <cityName>`.
+
+## Your first plot rules
+
 ```
-/accept <cityName>
+/plot here                                          - what you are standing on
+/plot set permissions <group> <use|build|attack> on|off
 ```
 
-Or deny with:
-```
-/deny <cityName>
-```
+Groups: `citizen`, `stranger`, `ally`, `friend`. Example — let allies open containers:
 
-## Basic Plot Management
-
-### View Plot Info
-```
-/plot here
-```
-
-### Show Plot Borders
-```
-/plot borders on
-```
-
-### Set Plot Permissions
-```
-/plot set permissions <group> <use|build|attack> <on|off>
-```
-
-Groups: `citizen`, `stranger`, `ally`
-
-**Example:** Allow allies to use containers on your plot:
 ```
 /plot set p ally use on
 ```
 
-## Chat Channels
+To give a citizen their own plot, put it up for sale with `/plot fs <price>`; they buy it with
+`/plot claim` and `/agree`. To give someone a flat or a shop inside a plot, make a
+[[sub-plot|Sub-Plots]].
 
-Switch between chat channels:
-- `/gc` - Global chat (everyone)
-- `/cc` - City chat (city members only)
-- `/lc` - Local chat (nearby players within 100 blocks)
+## Seeing your borders
 
-## Checking Prices
-
-See all current costs and prices:
 ```
-/citizen prices
+.claimsborders      - a grid on the edges of city land around you
+.claimsmarkers      - small squares over nearby plots with their rules
 ```
 
-## Checking Time Until Next Day
+These are client commands, typed with a dot. Both can also be switched in the window.
 
-The mod has its own day cycle for processing fees and maintenance:
+## Chat channels
+
+- `/gc` - Global chat
+- `/cc` - City chat
+- `/lc` - Local chat (players within 100 blocks)
+
+## Money and the daily cycle
+
 ```
-/citizen nextdaytimer
+/citizen prices         - every current cost
+/citizen nextdaytimer   - time until the next daily charge
+/city balance           - your city's treasury
+/city deposit           - put the coins in your hand into the treasury
 ```
 
-## Using the GUI
+Once a day the city pays the upkeep of its plots. See [[Economy]].
 
-Most actions also have a point-and-click interface. Press **U** to open the main window - it has tabs for your city, plot, prices, prison, summons, and plot groups. Press **K** to see info about the plot you are standing on. See [GUI](GUI) for details.
+## The window
 
-## Next Steps
+Press **Ctrl+Shift+U** for the main window: city, player, prices, plot, sub-plots, prison, summon
+points and plot groups. Press **K** for the plot you are standing on. See [[GUI]].
 
-- [GUI](GUI) - Hotkeys, tabs, HUD, and world map
-- [Cities](Cities) - Learn about city levels, settings, and advanced management
-- [Plots](Plots) - Understand different plot types and permissions
-- [Commands](Commands) - Full command reference
+## See also
+- [[Cities]] — levels, settings, neutrality, respawning
+- [[Plots]] — plot types and flags
+- [[Sub-Plots]] — flats and shops
+- [[Commands]] — the full reference
