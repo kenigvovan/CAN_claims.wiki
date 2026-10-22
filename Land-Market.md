@@ -25,7 +25,7 @@ Withdraw a lot with `/plot citynfs` or `/plot auctioncancel`. **Once someone has
 
 A plot with a prison, a summon point or a temple can still be sold, but the seller is warned first: those go with the plot.
 
-A plot that a sub-plot reaches into cannot be put on the land market. If a plot with a sub-plot is sold to another city anyway, the part of the sub-plot over that plot is cut off. See [[Sub-Plots]].
+A plot that a sub-plot reaches into cannot be put on the land market. If a plot with a sub-plot is sold to another city anyway, the part of the sub-plot over that plot is cut off. See [[Sub‐Plots]].
 
 ## Buying
 
@@ -86,10 +86,10 @@ All of these can be changed live with `/cadmin setcfg <key> <value>`:
 | `CITY_SELL_PLOT_TO_CITY` | Put the city's land up for sale or auction, and withdraw it |
 | `CITY_BUY_PLOT_FROM_CITY` | Buy land from another city and place bids |
 
-Both are mayor-level by default. On a server that existed before this feature, they are not added to an existing `MAYOR` group automatically. See [[Permissions and Ranks|Permissions-and-Ranks]].
+Both are mayor-level by default. On a server that existed before this feature, they are not added to an existing `MAYOR` group automatically. See [[Permissions and Ranks|Permissions‐and‐Ranks]].
 
 ## See also
 - [[Economy]]
 - [[Plots]]
-- [[Sub-Plots]]
-- [[War and Conflicts|War-and-Conflicts]]
+- [[Sub‐Plots]]
+- [[War and Conflicts|War‐and‐Conflicts]]
