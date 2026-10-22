@@ -227,7 +227,7 @@ The server can restrict PvP to certain hours, independently of wars:
 
 ## Configuration
 
-War settings can be changed live with `/cadmin setcfg <key> <value>` (see [[Admin Guide|Admin-Guide]]) or in the admin war page of the main window.
+War settings can be changed live with `/cadmin setcfg <key> <value>` (see [[Admin Guide|Admin‐Guide]]) or in the admin war page of the main window.
 
 | Setting | Default | Description |
 |---|---|---|
@@ -268,5 +268,5 @@ War settings can be changed live with `/cadmin setcfg <key> <value>` (see [[Admi
 ## See also
 - [[Alliances]]
 - [[Cities]]
-- [[Heraldry]]
-- [[Admin Guide|Admin-Guide]]
+- [[Heraldy]]
+- [[Admin Guide|Admin‐Guide]]
