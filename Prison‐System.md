@@ -1,6 +1,6 @@
 # Prison System
 
-Cities can build prisons to hold captured enemy players, creating a ransom-based mechanic for conflict resolution.
+Cities can build prisons to hold captured enemy players and release them for a ransom. Cities can also mark players as criminals.
 
 ## Setting Up a Prison
 
@@ -49,7 +49,7 @@ Criminals can be attacked by city citizens even outside of war, including on plo
 Ransoming a prisoner costs different amounts based on their role:
 
 | Role | Ransom Cost |
-|------|-------------|
+|---|---|
 | No city affiliation | 2 |
 | City citizen | 10 |
 | Chief | 5 |
@@ -58,7 +58,7 @@ Ransoming a prisoner costs different amounts based on their role:
 
 ## Temple Respawn
 
-Cities with **Temple** plots can set up respawn points using special Temple blocks. When a city member dies, they respawn at their city's temple rather than the world spawn.
+Temples and the choice of respawn point are described in [[Plots|Plots#temple]] and [[Cities|Cities#respawning]].
 
 ## Permissions
 
@@ -70,3 +70,8 @@ Prison-related permissions for city ranks:
 - `CITY_PRISON_ADD_CELL` - Add prison cells
 - `CITY_PRISON_REMOVE_CELL` - Remove prison cells
 - `CITY_PRISON_LIST` - View prison info
+
+## See also
+- [[War & Conflicts|War-and-Conflicts]]
+- [[Plots]]
+- [[Permissions & Ranks|Permissions-and-Ranks]]
