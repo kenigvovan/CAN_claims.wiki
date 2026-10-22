@@ -52,4 +52,4 @@ Turning a mode off narrows what players picked instead of breaking it. With alli
 ## See also
 - [[Cities]]
 - [[Alliances]]
-- [[Admin Guide|Admin-Guide]]
+- [[Admin Guide|Admin‐Guide]]
