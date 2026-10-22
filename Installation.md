@@ -8,7 +8,7 @@ How to install C&N Claims, which files it creates, and what happens when you upd
   border grid and the markers.
 - **Optional:** [C&N Economy](https://mods.vintagestory.at/caneconomy). Without it everything is free
   and the land market is off. See [[Economy]].
-- **Optional:** [Boat Tags](https://mods.vintagestory.at/boattags), only for [[Shared Boats|Shared-Boats]].
+- **Optional:** [Boat Tags](https://mods.vintagestory.at/boattags), only for [[Shared Boats|Shared‐City‐Boats]].
 
 ## Installing
 
@@ -48,5 +48,5 @@ What an update does on its own:
   `BACKUP_KEEP_COUNT` must be changed by hand on an old server if you want the new behaviour.
 
 ## See also
-- [[Admin Guide|Admin-Guide]]
+- [[Admin Guide|Admin‐Guide]]
 - [[Backups]]
