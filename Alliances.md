@@ -58,7 +58,7 @@ Invitations expire after **2 hours** (`HOUR_TIMEOUT_INVITATION_TO_ALLIANCE`).
 /alliance set neutral on|off    - Declare or give up neutrality
 ```
 
-The coat of arms is described in [[Heraldry]].
+The coat of arms is described in [[Heraldy]].
 
 ## Treasury
 
@@ -137,7 +137,7 @@ Alliances pay daily maintenance from their treasury:
 - **Neutrality:** 50 coins while neutral (`NEUTRAL_ALLANCE_PAYMENT`)
 
 ## See also
-- [[War & Conflicts|War-and-Conflicts]]
+- [[War & Conflicts|War‐and‐Conflicts]]
 - [[Cities]]
-- [[Heraldry]]
-- [[Alliance permissions|Permissions-and-Ranks#alliance-permissions-leader-only]]
+- [[Heraldy]]
+- [[Alliance permissions|Permissions‐and‐Ranks#alliance‐permissions‐leader‐only]]
