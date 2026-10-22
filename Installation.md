@@ -32,7 +32,7 @@ On first start these appear in the game's `ModConfig` folder (or in `PATH_TO_DB_
 On each client, `claims_client.json` keeps that player's display choices: banner, border grid,
 markers, plot panel.
 
-Many settings can be changed live with `/cadmin setcfg` — see [[Admin Guide|Admin-Guide]].
+Many settings can be changed live with `/cadmin setcfg` — see [[Admin Guide|Admin‐Guide]].
 
 ## Updating
 
