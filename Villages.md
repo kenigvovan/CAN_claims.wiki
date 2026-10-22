@@ -67,7 +67,7 @@ Giving up a village yourself (`/village abandon`) costs less: `VILLAGE_ABANDON_C
 | Plot groups, custom ranks, coat of arms | No |
 | Respawn | At the village pole |
 
-The head of a village gets the `VILLAGE_MAYOR` permission group instead of `MAYOR`. It is a short whitelist in `claims_permissions.json`, and a server admin can narrow it further. See [[Permissions and Ranks|Permissions-and-Ranks]].
+The head of a village gets the `VILLAGE_MAYOR` permission group instead of `MAYOR`. It is a short whitelist in `claims_permissions.json`, and a server admin can narrow it further. See [[Permissions and Ranks|Permissions‐and‐Ranks]].
 
 ## Growing into a city
 
