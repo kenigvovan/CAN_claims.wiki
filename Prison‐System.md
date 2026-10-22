@@ -72,6 +72,6 @@ Prison-related permissions for city ranks:
 - `CITY_PRISON_LIST` - View prison info
 
 ## See also
-- [[War & Conflicts|War-and-Conflicts]]
+- [[War & Conflicts|War‐and‐Conflicts]]
 - [[Plots]]
-- [[Permissions & Ranks|Permissions-and-Ranks]]
+- [[Permissions & Ranks|Permissions‐and‐Ranks]]
