@@ -59,7 +59,7 @@ Cities without arms get an empty plate in the lists, so rows stay aligned.
 | `CITY_SET_EMBLEM` | Change the city's arms (mayors have it by default) |
 | `ALLIANCE_SET_EMBLEM` | Change the alliance's arms (the alliance leader) |
 
-`CITY_SET_ALL` also covers the city's arms. See [[Permissions and Ranks|Permissions-and-Ranks]].
+`CITY_SET_ALL` also covers the city's arms. See [[Permissions and Ranks|Permissions‐and‐Ranks]].
 
 ## Server configuration
 
@@ -80,5 +80,5 @@ The pattern textures come from [HeraldryBanners](https://github.com/Craluminum24
 ## See also
 - [[Cities]]
 - [[Alliances]]
-- [[War and Conflicts|War-and-Conflicts]]
+- [[War and Conflicts|War‐and‐Conflicts]]
 - [[GUI]]
