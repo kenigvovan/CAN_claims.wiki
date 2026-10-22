@@ -1,6 +1,6 @@
 # War & Conflicts
 
-CAN Claims features a structured warfare system: wars are declared through diplomacy, fought in scheduled battle windows, and won by points, by conquest, or at the negotiating table.
+Wars are declared through diplomacy, fought in scheduled battle windows, and can be won by points, by conquest, or at the negotiating table. This page covers the whole process and its settings.
 
 ## Overview
 
@@ -10,6 +10,8 @@ Wars follow a formal process:
 3. **Scheduling** - both sides propose battle windows; matching ones become the battle schedule
 4. **Battle** - combat happens only inside those windows
 5. **Resolution** - by war score, by taking the last plot, or by a peace agreement
+
+Villages cannot be at war. See [[Villages]].
 
 ## City Wars
 
@@ -23,9 +25,13 @@ Cities without an alliance wage war on their own:
 /city war offerstop <cityOrAllianceName>   - Offer to end the war
 /city war acceptstop <cityOrAllianceName>  - Accept peace
 /city war denystop <cityOrAllianceName>    - Deny the peace offer
+/city war cession accept <name>            - Agree to cede your city's plot
+/city war cession deny <name>              - Refuse to cede your city's plot
 ```
 
 Cities that belong to an alliance fight through their alliance instead - see below.
+
+`/city war cession accept|deny` is used when a peace or an ultimatum demanded a plot of your city from your alliance. Your city confirms or refuses giving it up.
 
 ## Alliance Conflicts
 
@@ -41,10 +47,14 @@ Cities that belong to an alliance fight through their alliance instead - see bel
 
 When an alliance goes to war, its allies are pulled in as well: separate conflicts are created for them against the same enemy.
 
+## Neutrality
+
+A neutral city or alliance can neither declare war nor be declared upon. Neutrality is paid daily: **25** for a city, **50** for an alliance. Details are in [[Cities|Cities#neutrality]] and [[Alliances]].
+
 ## Conflict States
 
 | State | Description |
-|-------|-------------|
+|---|---|
 | **Proposal** | War has been declared, awaiting response |
 | **Created** | Both sides agreed, battle windows not settled yet |
 | **Active** | Battle schedule is set; fighting happens in its windows |
@@ -52,7 +62,7 @@ When an alliance goes to war, its allies are pulled in as well: separate conflic
 
 ## Battle Scheduling
 
-Battles are scheduled, not continuous:
+Battles are scheduled:
 
 - **War ranges** define when battles can occur (day of week + time window)
 - Each alliance can propose up to **2** ranges (`WARRANGE_PER_ALLIANCE`); a battle happens where both sides' proposals overlap
@@ -60,6 +70,18 @@ Battles are scheduled, not continuous:
 - Minimum days between battles: **3** (`MINIMUM_DAYS_BETWEEN_BATTLES`)
 - Activation delay: **300 seconds** after the conflict is accepted (`DELAY_FOR_CONFLICT_ACTIVATED`)
 - Members are warned **10 minutes** before a window opens (`WAR_BATTLE_WARN_MINUTES`)
+
+### Battle days and time zone
+
+- Battles can be limited to chosen weekdays with `WAR_ALLOWED_BATTLE_DAYS`, a list such as `[Saturday, Sunday]`. Empty means any day.
+- `WAR_SCHEDULE_TIMEZONE` is the clock those days and times are read on. Use a zone id like `Europe/Berlin` (or `W. Europe Standard Time` on Windows). Empty means the server machine's zone.
+
+Both can be changed live:
+
+```
+/cadmin setcfg war_allowed_battle_days ...
+/cadmin setcfg war_schedule_timezone ...
+```
 
 ## Capture Flags
 
@@ -81,7 +103,7 @@ Taking a city's **last** plot destroys the city outright and ends every war it w
 A war can end three ways:
 
 | Path | What happens |
-|------|--------------|
+|---|---|
 | **War score** | A side reaches `WAR_SCORE_TO_WIN` (100) and wins; the losing city survives |
 | **Conquest** | The enemy's last plot is captured; the city is demolished |
 | **Peace** | Both sides agree to stop, with or without terms |
@@ -91,7 +113,7 @@ A war can end three ways:
 Enabled by default (`WAR_SCORE_ENABLED`). Points are awarded to the side that:
 
 | Action | Points |
-|--------|--------|
+|---|---|
 | Captures a plot | **25** (`WAR_SCORE_PER_PLOT_CAPTURE`) |
 | Kills an enemy during an open battle window | **5** (`WAR_SCORE_PER_KILL`) |
 | Holds contested ground, per minute | **1** (`WAR_SCORE_PER_HOLD_TICK` / `WAR_SCORE_HOLD_TICK_SECONDS`) |
@@ -124,7 +146,7 @@ Players who respawn get a short safe zone: **15 seconds** within **20 blocks** o
 ## Spoils of War
 
 | Mechanic | Default | Notes |
-|----------|---------|-------|
+|---|---|---|
 | **Pillage** | 20% (`WAR_PILLAGE_PERCENT`) | Capturing a plot takes a share of the enemy city's treasury |
 | **Plunder on kill** | 5% (`WAR_PLUNDER_ON_KILL_PERCENT`) | Killing an enemy during a battle window takes a share of their wallet |
 | **Bounties** | min 10 (`WAR_BOUNTY_MIN`) | Coins escrowed on a player's head, paid to whoever kills them |
@@ -205,16 +227,18 @@ The server can restrict PvP to certain hours, independently of wars:
 
 ## Configuration
 
-War settings can be changed live with `/cadmin setcfg <key> <value>` (see [Admin Guide](Admin-Guide)) or in the admin war page of the main window.
+War settings can be changed live with `/cadmin setcfg <key> <value>` (see [[Admin Guide|Admin-Guide]]) or in the admin war page of the main window.
 
 | Setting | Default | Description |
-|---------|---------|-------------|
+|---|---|---|
 | `NEED_AGREE_FOR_CONFLICT` | true | Require both sides to agree |
 | `DELAY_FOR_CONFLICT_ACTIVATED` | 300 | Seconds before a conflict goes active |
 | `MIN_WARRANGE_DURATION_MINUTES` | 60 | Minimum battle window length |
 | `WARRANGE_PER_ALLIANCE` | 2 | Max war ranges per alliance |
 | `MINIMUM_DAYS_BETWEEN_BATTLES` | 3 | Cooldown between battles |
 | `WAR_BATTLE_WARN_MINUTES` | 10 | Warning before a battle window opens |
+| `WAR_ALLOWED_BATTLE_DAYS` | empty | Weekdays battles may happen on; empty = any day |
+| `WAR_SCHEDULE_TIMEZONE` | empty | Time zone for battle days and times; empty = server machine's zone |
 | `MAX_AMOUNT_OF_CAPTURE_FLAGS_ACTIVE` | 2 | Max simultaneous capture flags |
 | `FLAG_REINFORCEMENT_AMOUNT` | 10 | Flag hit points |
 | `FLAG_CAPTURE_DURATION_SECONDS` | 60 | Time to capture a plot |
@@ -240,3 +264,9 @@ War settings can be changed live with `/cadmin setcfg <key> <value>` (see [Admin
 | `WAR_ULTIMATUM_ENABLED` / `_EXPIRE_HOURS` | true / 48 | Ultimatums and their deadline |
 | `WAR_REPORT_ENABLED` / `WAR_HUD_ENABLED` | true / true | After-action report and live war HUD |
 | `CAPTURED_PLOTS_DO_NOT_BLOCK_CLAIMS` | true | Captured plots don't prevent new claims |
+
+## See also
+- [[Alliances]]
+- [[Cities]]
+- [[Heraldry]]
+- [[Admin Guide|Admin-Guide]]
