@@ -2,7 +2,7 @@
 
 A plot is one square column of the world, from bedrock to the sky: **16x16** or **32x32** blocks,
 whichever the server chose (`PLOT_SIZE`). Cities hold land plot by plot. Inside a plot the city can
-also cut out smaller 3D spaces — see [[Sub-Plots]].
+also cut out smaller 3D spaces — see [[Sub Plots|Sub-Plots]].
 
 ## Who holds a plot
 
