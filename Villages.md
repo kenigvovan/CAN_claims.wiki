@@ -38,7 +38,7 @@ A village cannot be declared war on, cannot join an alliance and cannot be attac
 
 While the window is open:
 
-- the village loses all block protection. Outsiders may dig, build and open containers. This covers the whole village, [[Sub-Plots]] included;
+- the village loses all block protection. Outsiders may dig, build and open containers. This covers the whole village, [[Sub‐Plots]] included;
 - the pole can be broken. It takes `VILLAGE_ANCHOR_BREAKS` (50) hits, and the last one destroys the village. Everything in the granary drops on the ground.
 
 Outside the window nothing in the village can be touched, not even the pole.
@@ -123,5 +123,5 @@ A city turned into a village gets a pole and a granary automatically.
 ## See also
 - [[Cities]]
 - [[Plots]]
-- [[Sub-Plots]]
-- [[War and Conflicts|War-and-Conflicts]]
+- [[Sub‐Plots]]
+- [[War and Conflicts|War‐and‐Conflicts]]
