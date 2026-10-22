@@ -120,7 +120,7 @@ On/off keys take `on`/`off`, `true`/`false` or `yes`/`no`. `war_schedule_timezon
 with spaces, e.g. `W. Europe Standard Time`.
 
 What each setting does is on the page of its feature: [[War and Conflicts|War-and-Conflicts]],
-[[Villages]], [[Land Market|Land-Market]], [[Sub-Plots]], [[Economy]], [[Shared Boats|Shared-Boats]].
+[[Villages]], [[Land Market|Land-Market]], [[Sub-Plots]], [[Economy]], [[Shared Boats|Shared-City-Boats]].
 
 ## Settings only in `claims.json`
 
@@ -149,5 +149,4 @@ Change these with the server stopped:
 ## See also
 - [[Installation]]
 - [[Backups]]
-- [[Troubleshooting]]
 - [[Commands]]
