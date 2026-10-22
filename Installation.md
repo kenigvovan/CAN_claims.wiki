@@ -22,7 +22,7 @@ On first start these appear in the game's `ModConfig` folder (or in `PATH_TO_DB_
 
 | File | Contents | Edit by hand? |
 |---|---|---|
-| `claims.json` | Main config. See [[Admin Guide\|Admin-Guide]]. | Yes, with the server stopped |
+| `claims.json` | Main config. See [[Admin Guide\|Admin‐Guide]]. | Yes, with the server stopped |
 | `claims.db` | SQLite database: cities, plots, players, sub-plots, wars… | No, and never while the server runs |
 | `claims_permissions.json` | What everyone, mayors, alliance leaders and village heads may do. See [[Permissions and Ranks\|Permissions-and-Ranks]]. | Yes |
 | `city_level_info.json` | City levels: plots, summon points and extra plots per number of citizens. See [[Cities]]. | Yes |
