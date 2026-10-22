@@ -89,8 +89,8 @@ With real money (bank chests) deposits and withdrawals go through the city's ban
 | `/c set color <name>` / `colorint <int>` | The city's colour |
 | `/c set title <player> <title>` | A citizen's title |
 | `/c set invmsg [text]` | Text sent with invitations |
-| `/c set emblem [layers]` | Coat of arms; empty clears it — see [[Heraldry]] |
-| `/c set boatshare personal\|city\|alliance` | Who may use the boat you look at — see [[Shared Boats\|Shared-Boats]] |
+| `/c set emblem [layers]` | Coat of arms; empty clears it — see [[Heraldy]] |
+| `/c set boatshare personal\|city\|alliance` | Who may use the boat you look at — see [[Shared Boats\|Shared‐City‐Boats]] |
 | `/c set respawn nearest\|home\|camp` | Where you respawn |
 | `/c set info` | Current settings |
 
@@ -134,7 +134,7 @@ With real money (bank chests) deposits and withdrawals go through the city's ban
 | `/c pg set fee <group> <amount>` | Daily membership fee |
 | `/c pg acceptfee <group>` | Agree to an announced raise |
 
-See [[Plot Groups|Plot-Groups]].
+See [[Plot Groups|Plot‐Groups]].
 
 ### War (`/c war`, `/c w`)
 
@@ -156,7 +156,7 @@ For a city without an alliance. Alliances use `/alliance conflict`.
 | `/c war ultimatum offer <target> money <amount>` / `offer <target> plot` | Demand money or the plot you stand on |
 | `/c war ultimatum accept` / `deny <target>` / `list` | Answer an ultimatum; list your justifications |
 
-See [[War and Conflicts|War-and-Conflicts]].
+See [[War and Conflicts|War‐and‐Conflicts]].
 
 ## Plot (`/plot`)
 
@@ -189,7 +189,7 @@ Types: `default`, `temple`, `farm`, `orchard`, `summon`, `embassy`, `tavern`, `p
 | `/plot auctioninfo [plotX plotZ]` | State of a lot |
 
 Audience: `everyone`, `nonhostile`, `allies` (the default), `city` (then the city's name). See
-[[Land Market|Land-Market]].
+[[Land Market|Land‐Market]].
 
 ## Sub-plot (`/subplot`, `/sp`)
 
@@ -277,4 +277,4 @@ See [[GUI]].
 ## See also
 - [[Admin Guide|Admin‐Guide]]
 - [[GUI]]
-- [[Getting Started|Getting-Started]]
+- [[Getting Started|Getting‐Started]]
