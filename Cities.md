@@ -1,144 +1,146 @@
 # Cities
 
-Cities are the core organizational unit in CAN Claims. They provide territory protection, governance, and a community structure for players.
+A city is a group of players who hold land together: a mayor, citizens, a treasury and a set of
+plots.
 
-## Creating a City
+## Founding a city
 
 ```
 /city create <cityName>
 ```
 
-**Requirements:**
-- Cost: **150** coins (configurable: `NEW_CITY_COST`)
-- Must be at least 3 plots from another city (`MIN_DISTANCE_FROM_OTHER_CITY_NEW_CITY`)
-- City name max length: 40 characters (`MAX_LENGTH_CITY_NAME`)
+- Costs **25** (`NEW_CITY_COST`), taken from your own money.
+- The plot you stand on becomes the city's first plot.
+- It must be at least **3 plots** away from any other city (`MIN_DISTANCE_FROM_OTHER_CITY_NEW_CITY`),
+  and outside the areas the server keeps free of claims.
+- You become the **mayor**.
 
-The plot you stand on becomes the **Main City Plot**.
+## City levels
 
-## City Levels
+The number of citizens sets the city's level, and the level sets how much land it may hold:
 
-Cities level up based on the number of citizens. Higher levels grant more plots and features.
+| Citizens | Plots | Summon points | Extra plots it may buy |
+|----------|-------|---------------|------------------------|
+| 1 | 2 | 0 | 2 |
+| 2 | 4 | 0 | 4 |
+| 3 | 8 | 0 | 8 |
+| 4 | 16 | 0 | 16 |
+| 8 | 24 | 1 | 24 |
+| 16 | 30 | 1 | 30 |
+| 20 | 38 | 1 | 38 |
+| 24 | 44 | 1 | 44 |
+| 30 | 50 | 2 | 50 |
+| 36 | 56 | 2 | 56 |
 
-| Citizens | Level | Max Plots | Extra Plots Buyable | Summon Plots |
-|----------|-------|-----------|---------------------|--------------|
-| 1 | 1 | 2 | 2 | 0 |
-| 2 | 2 | 4 | 4 | 0 |
-| 3 | 3 | 8 | 8 | 0 |
-| 4 | 4 | 16 | 16 | 0 |
-| 8 | 8 | 24 | 24 | 1 |
-| 16 | 16 | 30 | 30 | 1 |
-| 20 | 20 | 38 | 38 | 1 |
-| 24 | 24 | 44 | 44 | 1 |
-| 30 | 30 | 50 | 50 | 2 |
-| 36 | 36 | 56 | 56 | 2 |
+These are the defaults; the server can change them in `city_level_info.json`. On top of the level, a
+city gets extra plots from its [[alliance|Alliances#alliance-levels]], from plots it bought, and from
+bonus claims an admin grants.
 
-> Server admins can customize levels in `city_level_info.json`.
+## Land
 
-## City Management
+| Command | What it does |
+|---------|--------------|
+| `/city claim` | Claim the plot you stand on. It must touch land the city already holds. Costs `PLOT_CLAIM_PRICE` (5) |
+| `/city unclaim` | Give the plot back to the wild. Refused while a [[sub-plot|Sub-Plots]] reaches into it |
+| `/city extraplot` | Buy one more plot above the level limit (30) |
+| `/city outpost` | Claim a plot that does not touch the city (150) |
 
-### Viewing City Info
+What a plot is, its types and its rules: [[Plots]].
+
+## Citizens
+
+| Command | What it does |
+|---------|--------------|
+| `/city invite <player>` | Invite a player. The invitation lasts 2 hours (`HOUR_TIMEOUT_INVITATION_CITY`) and survives a server restart |
+| `/city uninvite <player>` | Take the invitation back |
+| `/accept [cityName]` / `/deny [cityName]` | The invited player answers |
+| `/city join <cityName>` | Join a city that is open (`/city set open on`) without an invitation |
+| `/city kick <player>` | Remove a citizen. Their plots go back to the city |
+| `/city leave` | Leave the city. The mayor has to hand the city over first |
+| `/city set mayor <player>` | Hand the city to another citizen |
+
+### Citizens who cannot pay
+
+The mayor can set a daily fee for every citizen (`/city set fee <amount>`, at most 50). A citizen
+who cannot pay their fee and the tax of their plots loses those plots — they go back to the city —
+but stays a citizen. If the server turns on `DELETE_CITIZEN_FROM_CITY_IF_DOESN_PAY_FEE` (off by
+default), such a citizen is removed from the city instead. The
+removal is written to the city log, and the mayor is told on their next login who was removed while
+they were away.
+
+
+## Settings
+
+| Command | What it does |
+|---------|--------------|
+| `/city set name <name>` | Rename the city (20) |
+| `/city set open on\|off` | Let anyone join without an invitation |
+| `/city set pvp\|fire\|blast on\|off` | Defaults for the city's plots |
+| `/city set nomobspawn on\|off` | Keep hostile mobs off newly claimed plots; costs the city daily per plot |
+| `/city set fee <amount>` | Daily fee every citizen pays |
+| `/city set color <name>` / `colorint <int>` | The city's colour on the map and on the border grid |
+| `/city set invmsg [text]` | Message sent with every invitation |
+| `/city set title <player> <title>` | A citizen's title in chat |
+| `/city set emblem [layers]` | The coat of arms — see [[Heraldry]] |
+| `/city set permissions <group> <use\|build\|attack> on\|off` | Default rights on the city's plots |
+| `/city set respawn nearest\|home\|camp` | Your own choice of respawn point |
+| `/city set neutral on\|off` | Neutrality, see below |
+| `/city set info` | Show the current settings |
+
+All of these are also on the **City** tab of the main window (**Ctrl+Shift+U**).
+
+## Neutrality
+
+A neutral city can neither declare war nor be declared upon. It pays for that every day: **25** for a
+city (`NEUTRAL_CITY_PAYMENT`), **50** for an alliance (`NEUTRAL_ALLANCE_PAYMENT`).
+
+- It cannot be declared during a war, or while a declaration of war or an ultimatum is pending.
+- A city in an alliance is neutral only when its alliance is: declare it with
+  `/alliance set neutral on`. A neutral alliance cannot hold unions.
+- After giving neutrality up, it cannot be declared again for **48 hours**
+  (`NEUTRALITY_REDECLARE_COOLDOWN_HOURS`).
+- The server can switch the feature off (`NEUTRALITY_ENABLED`).
+
+## Respawning
+
+`/city set respawn` chooses where you reappear after death:
+
+| Mode | Where |
+|------|-------|
+| `nearest` | The nearest of your city's respawn points |
+| `home` | Your city's temples |
+| `camp` | Your city's war camp, during a war |
+
+If the city has more than one temple, you can pick a particular one: right-click its temple block
+with an **empty hand**, or choose it in the respawn card on the **Player** page. Clicking the chosen
+temple again clears the choice. See [[Plots|Plots#temple]] and the server settings
+`TEMPLE_RESPAWN_ENABLED`, `TEMPLE_RESPAWN_CHOICE_ENABLED` and `TEMPLE_RESPAWN_CHOICE_FROM_GUI`.
+
+## Treasury and the daily charge
+
+Every city has its own account. Once per mod day the city pays the upkeep of its plots; what it
+cannot pay becomes **debt**. Money put into the treasury with `/city deposit` pays the debt off first.
+Details: [[Economy]].
+
+## City log and rules
+
+- **City log** — every notable event: citizens joining and leaving, land changes, sub-plots, removals
+  for unpaid fees. Open it from the City tab.
+- **City rules** — the city's default rights and flags in one place, readable by every citizen
+  (the open-book button on the City tab).
+
+## Deleting a city
+
 ```
-/city info <cityName>    - Info about a specific city
-/city here               - Info about the city on your current plot
-/city list               - List all cities on the server
+/city delete
+/agree
 ```
 
-### City Settings
+The city's land returns to the wild, its sub-plots are dissolved, and its citizens become free
+players.
 
-| Command | Description |
-|---------|-------------|
-| `/city set name <newName>` | Rename your city (costs 20 coins) |
-| `/city set open on/off` | Allow anyone to join (open) or require invitations (closed) |
-| `/city set mayor <player>` | Transfer mayor role to another citizen |
-| `/city set fee <amount>` | Set daily fee for citizens (max 50) |
-| `/city set pvp on/off` | Enable/disable PvP on all city plots |
-| `/city set fire on/off` | Enable/disable fire spread on city plots |
-| `/city set blast on/off` | Enable/disable explosion damage on city plots |
-| `/city set color <color>` | Set city display color |
-| `/city set title <player> <title>` | Set a custom title for a citizen |
-| `/city set invmsg <message>` | Set city invitation message (max 100 chars) |
-| `/city set permissions <group> <perm> <on/off>` | Set default plot permissions |
-
-### Joining and Leaving
-
-**Open cities:**
-```
-/city join
-```
-
-**Closed cities (invitation required):**
-```
-/city invite <player>     - Mayor/authorized citizen sends invite
-/accept <cityName>        - Player accepts
-/deny <cityName>          - Player denies
-```
-
-**Leaving a city:**
-```
-/city leave
-```
-
-**Kicking a citizen:**
-```
-/city kick <player>
-```
-
-## Extra Plots and Outposts
-
-### Extra Plots
-Buy additional plots beyond your city level limit:
-```
-/city extraplot
-```
-Cost: **30** coins per extra plot. Limited by your city level.
-
-### Outposts
-Claim plots at a distance from your city:
-```
-/city outpost
-```
-Cost: **150** coins. Distance range: 0–1250 blocks from city.
-
-## Summon Points
-
-Cities with summon plots can set up teleportation points:
-
-```
-/city summon set point            - Set summon at current location
-/city summon set name <name>      - Name the summon point
-/city summon use <name>           - Teleport to a summon point
-/city summon list                 - List all summon points
-```
-
-Cost per summon: **5** coins. Cooldown: 10 seconds.
-
-## Plot Groups
-
-Organize plots into groups with shared members and permissions:
-
-```
-/city plotsgroup create <name>    - Create a group (alias: /city pg create)
-/city pg delete <name>            - Delete a group
-/city pg plotadd <name>           - Add current plot to group
-/city pg plotremove <name>        - Remove current plot from group
-/city pg add <name> <player>      - Add player to group
-/city pg kick <name> <player>     - Remove player from group
-/city pg list                     - List all groups
-/city pg listplayers <name>       - List group members
-/city pg set pvp on/off           - Set group PvP state
-/city pg set fire on/off          - Set group fire spread
-/city pg set blast on/off         - Set group blast state
-/city pg set permissions ...      - Set group permissions
-```
-
-Max groups per city: **5** (configurable).
-
-## Daily Maintenance
-
-Each mod day, cities pay maintenance from their treasury:
-- **Base care:** 2 coins
-- **Plot costs:** Varies by plot type (see [Economy](Economy))
-- **No-PVP plot surcharge:** 3 coins per protected plot (if enabled)
-- **City level payment:** Based on level config
-
-If a city cannot pay, it accumulates debt up to **1000** coins. Depending on server config, citizens may be removed or the city deleted when debt is too high.
+## See also
+- [[Plots]]
+- [[Permissions and Ranks|Permissions-and-Ranks]]
+- [[Economy]]
+- [[Alliances]]
