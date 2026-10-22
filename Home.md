@@ -22,7 +22,7 @@ The mod also includes:
 |---|---|
 | [[Getting Started\|Getting-Started]] — your own city in a few minutes | [[Installation]] — what to install, which files appear |
 | [[GUI]] — the window and what the mod draws in the world | [[Admin Guide\|Admin-Guide]] — `/cadmin` and live settings |
-| [[Commands]] — every command on one page | [[Troubleshooting]] — common problems and fixes |
+| [[Commands]] — every command on one page |  |
 
 ## Compatibility
 
