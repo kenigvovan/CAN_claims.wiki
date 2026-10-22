@@ -11,13 +11,13 @@
 - [[Permissions and Ranks|Permissions‐and‐Ranks]]
 - [[Economy]]
 - [[Land Market|Land-Market]]
-- [[Shared Boats|Shared-Boats]]
+- [[Shared Boats|Shared‐Boats]]
 - [[Commands]]
 
 **War and diplomacy**
 - [[Alliances]]
 - [[War and Conflicts|War‐and‐Conflicts]]
-- [[Heraldry]]
+- [[Heraldy]]
 - [[Prison System|Prison‐System]]
 
 **For admins**
